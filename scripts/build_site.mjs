@@ -133,12 +133,15 @@ for (const p of projects) {
   const events = (p.events || []).map(e => ({
     '@type': e.type,
     name: e.name,
+    description: p.description,
+    image: ogImage(p),
     startDate: e.startDate,
-    ...(e.endDate ? { endDate: e.endDate } : {}),
+    endDate: e.endDate || e.startDate,
+    eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: e.location, ...(e.address ? { address: e.address } : {}) },
     ...(e.organizer ? { organizer: { '@type': 'Organization', name: e.organizer } } : {}),
-    ...(e.type === 'Event' ? { performer: person } : {}),
+    performer: person,
     workFeatured: { '@id': workId },
   }));
   const ld = { '@context': 'https://schema.org', '@graph': [work, ...events] };
