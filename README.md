@@ -259,7 +259,7 @@ node scripts/build_site.mjs
       "name": "…", "startDate": "2026-05-15",        // 日期：2026-05-15、2026-08-21T19:30+08:00，或只知道年份寫 2025
       "endDate": "2026-05-16",                       // 選填
       "location": "臺中國家歌劇院 2F 大劇前廳",       // 必填
-      "address": "Hauptplatz 6, Linz, Austria",      // 選填，原文有地址才寫
+      "address": "Hauptplatz 6, Linz, Austria",      // 選填，場地的公開地址（要經使用者確認；2026-11-24 已補齊，只有白晝之夜花海廣場刻意不填）
       "organizer": "臺中國家歌劇院" }                 // 選填，不知道就不寫
   ],
   "note": "…"                                        // 選填，給維護者看的備註（不會出現在網站上）

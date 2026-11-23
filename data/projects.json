@@ -19,6 +19,7 @@
         "startDate": "2026-05-02",
         "endDate": "2026-06-07",
         "location": "glitch.home 2F 數位藝術實驗場",
+        "address": "臺中市西區柳川東路二段58號",
         "organizer": "glitch 毛刺空間"
       },
       {
@@ -26,6 +27,7 @@
         "name": "《繫 Sync》展覽演出",
         "startDate": "2026-05-31",
         "location": "glitch.home 2F 數位藝術實驗場",
+        "address": "臺中市西區柳川東路二段58號",
         "organizer": "glitch 毛刺空間"
       }
     ]
@@ -49,6 +51,7 @@
         "name": "光之曲幕 X DJ Friday Night《聲．光．域》",
         "startDate": "2026-05-15",
         "location": "臺中國家歌劇院 2F 大劇前廳",
+        "address": "臺中市西屯區惠來路二段101號",
         "organizer": "臺中國家歌劇院"
       },
       {
@@ -56,6 +59,7 @@
         "name": "光之曲幕 X DJ Friday Night《聲．光．域》",
         "startDate": "2026-06-12",
         "location": "臺中國家歌劇院 2F 大劇前廳",
+        "address": "臺中市西屯區惠來路二段101號",
         "organizer": "臺中國家歌劇院"
       }
     ]
@@ -101,7 +105,8 @@
         "type": "Event",
         "name": "101 手錶發表會",
         "startDate": "2026-06-10",
-        "location": "台北101 4樓 The One"
+        "location": "台北101 4樓 The One",
+        "address": "臺北市信義區市府路45號"
       }
     ]
   },
@@ -141,6 +146,7 @@
         "startDate": "2026-08-22",
         "endDate": "2026-08-23",
         "location": "台北流行音樂中心 Live House D",
+        "address": "臺北市南港區市民大道八段99號",
         "organizer": "Perspectives × Public Visuals"
       }
     ]
@@ -164,6 +170,7 @@
         "startDate": "2026-08-21T19:30+08:00",
         "endDate": "2026-08-21T20:30+08:00",
         "location": "新竹縣政府文化局 實驗劇場",
+        "address": "新竹縣竹北市縣政九路146號",
         "organizer": "2026 新響藝術季"
       }
     ]
@@ -187,6 +194,7 @@
         "name": "透視音像 Perspectives Audio-Visual Art",
         "startDate": "2025-04-20",
         "location": "台北流行音樂中心 Live House D",
+        "address": "臺北市南港區市民大道八段99號",
         "organizer": "透視音像 Perspectives"
       }
     ]
@@ -213,6 +221,7 @@
         "startDate": "2025-10-25",
         "endDate": "2025-11-09",
         "location": "金車文藝中心承德館 1F",
+        "address": "臺北市大同區承德路三段131號",
         "organizer": "臺北數位藝術節"
       },
       {
@@ -244,6 +253,7 @@
         "startDate": "2025-07-30T09:30+08:00",
         "endDate": "2025-08-03T16:30+08:00",
         "location": "BLND Academy",
+        "address": "臺北市大安區忠孝東路四段250號4樓之1",
         "organizer": "透視音像 Perspectives Audio-Visual Art × BLND Academy"
       }
     ]
@@ -270,6 +280,7 @@
         "name": "2025 臺灣美術雙年展 — 黑水 Taiwan Art Biennial - Black Water",
         "startDate": "2025",
         "location": "國立臺灣美術館",
+        "address": "臺中市西區五權西路一段2號",
         "organizer": "國立臺灣美術館"
       }
     ]
@@ -294,6 +305,7 @@
         "startDate": "2024-11-30",
         "endDate": "2024-12-01",
         "location": "臺灣當代文化實驗場 C-LAB 穹頂劇場（東草坪）",
+        "address": "臺北市大安區建國南路一段177號",
         "organizer": "臺灣當代文化實驗場 C-LAB"
       }
     ]
@@ -318,6 +330,7 @@
         "startDate": "2024-10-19",
         "endDate": "2024-11-03",
         "location": "國立臺北藝術大學 戰車草原",
+        "address": "臺北市北投區學園路1號",
         "organizer": "關渡光藝術節"
       }
     ]
@@ -346,6 +359,7 @@
         "startDate": "2024-09-06",
         "endDate": "2024-09-08",
         "location": "國立臺灣科學教育館",
+        "address": "臺北市士林區士商路189號",
         "organizer": "明白實驗所"
       }
     ]
@@ -370,6 +384,7 @@
         "startDate": "2024-03-12",
         "endDate": "2024-03-17",
         "location": "臺北數位藝術中心（DAC）",
+        "address": "臺北市士林區福華路180號",
         "organizer": "臺北數位藝術中心"
       },
       {
@@ -378,6 +393,7 @@
         "startDate": "2024-03-09T18:00+08:00",
         "endDate": "2024-03-10T01:00+08:00",
         "location": "臺北數位藝術中心（DAC）",
+        "address": "臺北市士林區福華路180號",
         "organizer": "臺北數位藝術中心"
       }
     ]
@@ -401,6 +417,7 @@
         "startDate": "2023-12-01T19:30+08:00",
         "endDate": "2023-12-02",
         "location": "臺灣當代文化實驗場 C-LAB 戶外穹頂劇場（DOME）",
+        "address": "臺北市大安區建國南路一段177號",
         "organizer": "臺灣當代文化實驗場 C-LAB"
       }
     ]
