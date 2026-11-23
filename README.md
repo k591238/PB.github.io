@@ -653,6 +653,12 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
+### 2026-11-23（首頁滿版、放大不破版）
+
+1. **首頁底部留白**：桌機版 `#view-home` 原本是 `height: calc(100dvh - 60px)`（2026-03-11 起），但頁首是 `position: fixed` 不佔高度，所以畫面底部一直空出 60px。改成 `min-height: 100dvh`，上方用 padding 讓出頁首空間，粒子背景鋪滿整個畫面。內容跟著往下移 60px（使用者決定）。
+2. **Ctrl 放大／矮視窗不破版**（200% 放大相當於 880×360 的視窗）：`height` 改 `min-height`，畫面放不下時首頁變高可捲動，不再切掉標題；`.hero-copy` 從絕對定位改成排在連結下方，不再壓到社群連結；`.hero-name` 字級加上 `20vh` 上限，畫面矮時自動縮小（1280×720 以上不受影響）；拿掉 `.hero-content` 的 `translate(-20px, 20px)`，改用左右 padding `max(8% - 20px, 32px)`，放大時標題不會貼齊畫面邊緣。
+3. 驗證：1920×1080、1440×900、1280×720、880×360、390×844、844×390 前後截圖比對；桌機內容整組下移 60px、間距不變；手機直拿數值與修改前完全相同。
+
 ### 2026-11-10（講義區、手機版收欄）
 
 1. **新增講義區 `handouts/`**：雷射 POP 講義從獨立 repo `Class_web_Temp` 搬進作品集，改為 `handouts/laser-pop/`，另做列表頁 `handouts/index.html`。講義仍由 TD_Laser_POP 自動同步（同步目的地從 Class_web_Temp 改成本 repo），`Class_web_Temp` 改成轉址頁。

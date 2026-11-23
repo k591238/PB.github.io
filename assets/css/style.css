@@ -397,21 +397,23 @@ button {
 /* ════════════════════════════════════════════════════
    VIEW: HOME — Hero
 ════════════════════════════════════════════════════ */
+/* 首頁至少一個畫面高（頁首是浮在上面的，不佔高度，所以不要減掉頁首高度，否則底部會留白）。
+   用 min-height 不用 height：畫面很矮（Ctrl 放大、矮視窗、手機橫拿）時，首頁跟著變高可以往下捲，內容不會被切掉或重疊 */
 #view-home {
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: none;
   flex-direction: column;
   justify-content: flex-end;
-  padding: var(--nav-h) 6% 6vh;
+  padding: calc(var(--nav-h) + 1rem) 6% 20px;
   position: relative;
   overflow: hidden;
 }
 
 @media (min-width: 800px) {
   #view-home {
-    height: calc(100dvh - 60px);
-    padding: 0 8% 10vh;
+    /* 左右留白最少 32px，避免放大時標題貼齊畫面邊緣 */
+    padding: calc(60px + 1.5rem) max(calc(8% - 20px), 32px) 20px;
   }
 }
 
@@ -433,14 +435,13 @@ button {
 .hero-content {
   position: relative;
   z-index: 1;
-  transform: translate(-20px, 20px);
 }
 
+/* 版權文字排在連結下方（不用絕對定位），空間不夠時會往下推，不會壓到連結 */
 .hero-copy {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  align-self: center;
+  margin-top: max(2rem, calc(6vh - 36px));
   font-size: var(--text-xs);
   color: var(--muted);
   letter-spacing: 0.1em;
@@ -449,7 +450,8 @@ button {
 
 .hero-name {
   font-family: var(--font-heading);
-  font-size: var(--text-hero);
+  /* 也參考畫面高度：畫面很矮時標題跟著縮小，一般螢幕不受影響 */
+  font-size: min(var(--text-hero), max(2.4rem, 20vh));
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.92;
@@ -571,13 +573,15 @@ button {
   opacity: 0.9;
 }
 
-@media (max-width: 800px) {
-  #view-home {
-    padding-bottom: 14vh;
+@media (min-width: 800px) {
+  .hero-copy {
+    margin-top: max(2rem, calc(10vh - 60px));
   }
+}
 
-  .hero-content {
-    transform: translate(0, 0);
+@media (max-width: 800px) {
+  .hero-copy {
+    margin-top: max(2rem, calc(14vh - 36px));
   }
 
   .hero-social {
