@@ -49,6 +49,8 @@ for (const [i, p] of projects.entries()) {
   // 選填：credit（你在作品中的身分）、creators（其他作者）、events（展演活動）
   if (p.credit && (!['creator', 'contributor'].includes(p.credit.as) || !p.credit.role))
     errors.push(`${where}：credit 要有 as（creator 或 contributor）和 role`);
+  if (p.credit && 'performer' in p.credit && typeof p.credit.performer !== 'boolean')
+    errors.push(`${where}：credit.performer 只能是 true 或 false`);
   for (const [k, e] of (p.events || []).entries()) {
     const w = `${where} events 第 ${k + 1} 筆`;
     if (!EVENT_TYPES.includes(e.type)) errors.push(`${w}：type 要是 ${EVENT_TYPES.join('／')}`);
@@ -100,6 +102,12 @@ const person = {
   url: BASE,
 };
 
+// 活動的「表演者」只在你真的上台演出／主講時才寫：
+// - 只有 Event（演出、講座）；展覽 ExhibitionEvent、工作坊 EducationEvent 沒有表演者
+// - Case 分類是接案、技術工作，不是你的演出，一律不寫
+// - 其他例外（例如擔任技術統籌）在 credit 寫 "performer": false
+const isPerformer = (p, e) => e.type === 'Event' && p.category !== 'case' && p.credit?.performer !== false;
+
 for (const p of projects) {
   const url = `${BASE}projects/${p.id}/`;
   const title = `${p.title}｜吳承儒 PB`;
@@ -141,7 +149,7 @@ for (const p of projects) {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: e.location, ...(e.address ? { address: e.address } : {}) },
     ...(e.organizer ? { organizer: { '@type': 'Organization', name: e.organizer } } : {}),
-    performer: person,
+    ...(isPerformer(p, e) ? { performer: person } : {}),
     workFeatured: { '@id': workId },
   }));
   const ld = { '@context': 'https://schema.org', '@graph': [work, ...events] };

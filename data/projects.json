@@ -347,7 +347,8 @@
     "youtubeId": "1NetdkQiMT4",
     "credit": {
       "as": "contributor",
-      "role": "技術統籌暨執行、AI 影像設計 Technical Director / AI Image Design"
+      "role": "技術統籌暨執行、AI 影像設計 Technical Director / AI Image Design",
+      "performer": false
     },
     "creators": [
       "明白實驗所"

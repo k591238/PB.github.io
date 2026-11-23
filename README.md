@@ -276,7 +276,7 @@ node scripts/build_site.mjs
 
 **⚠️ 這些資料一律以作品頁原文或使用者確認過的為準，不可推測**（2026-11-11 的 16 件作品資料是逐筆跟使用者確認過的）。不知道的欄位就不要寫，少一項資訊不會出錯，寫錯才會。沒有對外公開的呈現（例如 co3《自動販賣機》是階段性呈現）不建立活動資料，在 `note` 註明，之後有正式演出再補。腳本會檢查 `type`、日期格式、`name`／`location` 是否齊全。
 
-上線後可以用 Google「複合式搜尋結果測試」（https://search.google.com/test/rich-results）貼作品頁網址檢查。腳本已自動在每筆活動帶入 `description`、`image`、`eventStatus`、`performer` 與單日活動的 `endDate`；Search Console 活動報表若提示選填欄位 `offers`（售票價格）或 `organizer.url`（主辦官網）未填屬正常現象，作品集並非售票頁，**切勿自行編造票價或外部連結**。
+上線後可以用 Google「複合式搜尋結果測試」（https://search.google.com/test/rich-results）貼作品頁網址檢查。腳本已自動在每筆活動帶入 `description`、`image`、`eventStatus` 與單日活動的 `endDate`。`performer`（表演者＝吳承儒）**只在真的上台演出／主講時才加**：只有 `Event`（展覽、工作坊不加）；**Case 分類（c1／c2／c3）是接案、技術工作，一律不加**（使用者特別強調）；其他例外在 `credit` 寫 `"performer": false`（目前 co1 技術統籌）。新增作品時要依實際角色判斷，不可把協力、技術工作寫成表演者或主創。Search Console 活動報表若提示選填欄位 `offers`（售票價格）或 `organizer.url`（主辦官網）未填屬正常現象，作品集並非售票頁，**切勿自行編造票價或外部連結**。
 
 ### `data/site.json`
 
