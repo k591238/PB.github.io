@@ -119,6 +119,68 @@ svg .q{fill:var(--accent);font-family:var(--mono);font-size:11px}
 svg .ar{stroke:var(--fg);stroke-width:1;fill:none}
 svg .cable{stroke:var(--accent);stroke-width:2;fill:none}
 svg .ah{fill:var(--fg)}
+/* parameter cards: one Laser CHOP parameter, one visual */
+.pcard{border:1px solid var(--line);background:var(--surface);display:grid;gap:1rem;padding:1rem}
+.pcard-vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;max-width:640px}
+.pcard-vis figure{margin:0;display:grid;gap:.35rem}
+.pcard-vis canvas{width:100%;aspect-ratio:1;background:var(--scope-bg);display:block}
+.pcard-vis figcaption{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.06em}
+.tdpar{background:#3c3c3c;color:#d6d6d6;font:12px/1 "Segoe UI",Arial,sans-serif;display:grid;grid-template-columns:auto 6.2em 1fr;align-items:center;gap:.5rem;padding:.45rem .6rem;border-radius:2px}
+.tdpar label{text-align:right;white-space:nowrap}
+.tdpar output{background:#555;padding:.25rem .35rem;font-family:var(--mono);font-size:12px;color:#eee}
+.tdpar input[type=range]{width:100%;accent-color:#9a9a9a}
+.pcard-read{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:baseline}
+.pcard-read div{display:grid}
+.pcard-read b{font-family:var(--display);font-size:1.9rem;font-weight:500;line-height:1}
+.pcard-read span{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.pcard-read .tag{font-family:var(--mono);font-size:.75rem;padding:.2rem .5rem;border:1px solid var(--line-strong)}
+.pcard-read .tag.draw{border-color:var(--accent);color:var(--accent)}
+.pcard-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.pcard-btns button{font:inherit;font-size:.8rem;padding:.35rem .7rem;background:none;color:var(--fg);border:1px solid var(--line-strong);cursor:pointer}
+.pcard-btns button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pcard-one{font-size:.95rem;max-width:62ch;margin:0}
+.pcard-one b{color:var(--accent)}
+.pcard-title{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.pcard-pars{display:grid;gap:2px}
+.pcard.flash{animation:pcflash 1.2s ease}
+@keyframes pcflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.pcards{display:grid;gap:1.25rem}
+.tdpanel{background:#3c3c3c;color:#d6d6d6;font:12px/1.2 "Segoe UI",Arial,sans-serif;max-width:460px;border-radius:2px;overflow:hidden}
+.tdp-head{background:#6f9a4c;color:#fff;padding:.35rem .6rem;font-weight:700}.tdp-head span{font-weight:400;margin-left:.6rem;font-family:var(--mono)}
+.tdp-tabs{display:flex;gap:1rem;padding:.4rem .6rem 0;border-bottom:1px solid #555}
+.tdp-tabs button{background:none;border:0;color:#d6d6d6;font:inherit;padding:.25rem 0;cursor:pointer;border-bottom:2px solid transparent}
+.tdp-tabs button[aria-selected=true]{border-bottom-color:#d6d6d6}
+.tdpanel [role=tabpanel]{padding:.3rem 0}
+.tdp-row{display:grid;grid-template-columns:1fr 5.2em;gap:.6rem;align-items:center;width:100%;padding:.22rem .6rem;background:none;border:0;color:inherit;font:inherit;text-align:right}
+button.tdp-row{cursor:pointer}button.tdp-row:hover{background:#4a4a4a}
+.tdp-row .tg{font-size:11px;text-align:center;padding:.1rem 0;border-radius:2px}
+.tg.must{background:#e4521b;color:#fff}.tg.tune{background:#6f9a4c;color:#fff}.tg.skip{color:#8a8a8a}
+.gochips{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin-left:.4rem}
+.gochips button,.recipes button{font:inherit;font-size:.75rem;padding:.1rem .45rem;background:none;color:var(--accent);border:1px solid var(--accent);cursor:pointer}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.recipes div{background:var(--surface);padding:.8rem 1rem;display:grid;gap:.4rem;align-content:start}
+.recipes b{font-family:var(--display)}
+.sym-btns{display:flex;flex-wrap:wrap;gap:.4rem}
+.sym-btns button{font:inherit;font-size:.85rem;padding:.4rem .75rem;background:none;color:var(--fg);border:1px solid var(--line-strong);cursor:pointer}
+.sym-btns button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.sym-pair{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;max-width:640px}
+.sym-pair figure{margin:0;display:grid;gap:.4rem}
+.sym-pair canvas{width:100%;aspect-ratio:1;background:var(--scope-bg);display:block}
+.sym-pair figcaption{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.sym-pair figcaption b{font-family:var(--display);font-size:1.4rem;color:var(--fg);font-weight:500}
+.budget{position:relative;height:14px;background:var(--surface-2);display:flex}
+.budget i{display:block;height:100%}
+.budget .lit{background:var(--g)}.budget .hold{background:var(--accent)}.budget .blk{background:var(--blank)}
+.budget em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+.budget-key{display:flex;flex-wrap:wrap;gap:1rem;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.budget-key i{display:inline-block;width:10px;height:10px;margin-right:.35rem;vertical-align:-1px}
+.sym-fix{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.sym-fix button{font:inherit;font-size:.8rem;padding:.25rem .55rem;background:none;color:var(--accent);border:1px solid var(--accent);cursor:pointer}
+svg .td-pop{fill:#504ebf}svg .td-chop{fill:#628c46}svg .td-view{fill:#161616}
+svg .td-name{fill:var(--fg);font-family:var(--mono);font-size:12px}
+svg .td-wire{stroke-width:2.2;fill:none}svg .td-wire.pop{stroke:#504ebf}svg .td-wire.chop{stroke:#628c46}
+svg .td-ref{stroke:var(--fg);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.lbl i.fam{width:10px;height:10px;border-radius:2px;flex:none}.card .lbl:has(i.fam)::before{display:none}
 .duo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line-strong);background:var(--surface)}
 .duo > *{padding:1rem;min-width:0}
 .duo-vis{border-right:1px solid var(--line);display:grid;gap:.5rem;align-content:start}
@@ -597,6 +659,70 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus::-moz-range-th
   </ul>
 </section>
 
+<section id="td">
+  <div class="sec-no"><b>TD</b>軟體 · 在 TD 裡接線</div>
+  <h2>在 TouchDesigner 裡，雷射只有三段</h2>
+  <p>不用先學會整個 TouchDesigner。做雷射只要認得三段：<b>POP</b> 做圖形，<b>Laser CHOP</b> 把點變成 sample，<b>Laser Device CHOP</b> 送給 DAC。</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 760 292" role="img" aria-label="TD 網路示意：circle1 和 attribute1 兩顆 POP 用實線相接；laser1（Laser CHOP）用虛線指向 attribute1；laser1 再用實線接到 laserdevice1（Laser Device CHOP）">
+      <defs>
+        <marker id="ahTd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+        <g id="tdWave"><path d="M10,22 l8,-8 8,10 8,-12 8,14 8,-10 8,8 8,-6 8,4" style="stroke:#ff5a5a;fill:none;stroke-width:1.4"/><path d="M10,36 l8,4 8,-6 8,8 8,-4 8,2 8,-8 8,6 8,-2" style="stroke:#e6d23c;fill:none;stroke-width:1.4"/><path d="M10,52 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8" style="stroke:#3ddc84;fill:none;stroke-width:1.2"/></g>
+      </defs>
+      <!-- POP 1 -->
+      <rect class="td-pop" x="20" y="46" width="128" height="84" rx="3"/>
+      <rect class="td-view" x="34" y="52" width="108" height="72"/>
+      <circle cx="88" cy="88" r="24" style="fill:none;stroke:#eee;stroke-width:1.6"/>
+      <text class="td-name" x="20" y="148">circle1</text>
+      <!-- POP 2 -->
+      <rect class="td-pop" x="190" y="46" width="128" height="84" rx="3"/>
+      <rect class="td-view" x="204" y="52" width="108" height="72"/>
+      <circle cx="258" cy="88" r="24" style="fill:none;stroke:#3ddc84;stroke-width:1.6"/>
+      <text class="td-name" x="190" y="148">attribute1</text>
+      <path class="td-wire pop" d="M148,88 L190,88"/>
+      <!-- Laser CHOP -->
+      <rect class="td-chop" x="450" y="46" width="128" height="84" rx="3"/>
+      <rect class="td-view" x="464" y="52" width="108" height="72"/>
+      <use href="#tdWave" x="466" y="56"/>
+      <text class="td-name" x="450" y="148">laser1</text>
+      <!-- Laser Device CHOP -->
+      <rect class="td-chop" x="620" y="46" width="128" height="84" rx="3"/>
+      <rect class="td-view" x="634" y="52" width="108" height="72"/>
+      <use href="#tdWave" x="636" y="56"/>
+      <text class="td-name" x="620" y="148">laserdevice1</text>
+      <path class="td-wire chop" d="M578,88 L620,88"/>
+      <!-- reference -->
+      <path class="td-ref" d="M318,88 L448,88" marker-end="url(#ahTd)"/>
+      <text class="q" x="326" y="34">Source OP = POP</text><text class="q" x="326" y="50">POP = attribute1</text>
+      <!-- roles -->
+      <text class="t" x="20" y="180">① 做圖形</text><text class="s" x="20" y="198">Circle POP → Attribute POP</text><text class="s" x="20" y="214">形狀、顏色、角點都在 POP</text>
+      <text class="t" x="450" y="180">② 變成 sample</text><text class="s" x="450" y="198">Laser CHOP</text><text class="s" x="450" y="214">x y r g b</text>
+      <text class="t" x="620" y="180">③ 送給 DAC</text><text class="s" x="620" y="198">Laser Device CHOP</text><text class="s" x="620" y="214">Helios / EtherDream</text>
+      <!-- legend -->
+      <path class="td-wire pop" d="M20,252 L64,252"/><text class="s" x="74" y="256">實線 = 接線：同一家族，資料由左往右流</text>
+      <path class="td-ref" d="M400,252 L444,252"/><text class="s" x="454" y="256">虛線 = 參數指過去：不用接線</text>
+      <text class="s" x="20" y="282">POP 和 CHOP 是不同家族，線接不起來。Laser CHOP 是在參數裡「指向」一顆 POP，網路上就會出現虛線。</text>
+    </svg>
+  </figure>
+  <div class="grid2">
+    <div class="card"><div class="lbl"><i class="fam" style="background:#504ebf"></i>POP · 主角</div><p>圖形、複製、顏色、角點都在 POP 做，運算在 GPU 上，點多、動態多也跑得動。講義從第 07 章開始都用 POP。</p></div>
+    <div class="card"><div class="lbl"><i class="fam" style="background:#628c46"></i>CHOP · 出口</div><p>雷射只用兩顆：<b>Laser CHOP</b> 和 <b>Laser Device CHOP</b>。看到 x、y、r、g、b 幾條波形，就代表點已經變成 sample。</p></div>
+    <div class="card"><div class="lbl"><i class="fam" style="background:#4a80b2"></i>SOP · 舊教學</div><p>舊版的幾何家族。網路上的雷射教學很多用 SOP，接一顆 <b>SOP to POP</b> 就能沿用到這套流程。</p></div>
+  </div>
+  <h3>自己接一條最小網路</h3>
+  <ol class="steps">
+    <li><b>Circle POP</b>：在網路空白處按 Tab 建立。Connectivity = Line Strip、Closed 開啟（預設就是），這樣是一筆封閉的圓。</li>
+    <li><b>Attribute POP</b>：接在 Circle POP 後面，Name 選 <b>Color</b>，三個 Value 填 R、G、B（例如 0、1、0 是綠色）。<b class="warn-t">沒有 Color 屬性時輸出是全白、最大亮度。</b></li>
+    <li><b>Laser CHOP</b>：<b>Source OP 改成 POP</b>（預設是 SOP），再把 attribute1 拖到 POP 欄上放開。網路上出現虛線就代表接上了。</li>
+    <li><b>Laser Device CHOP</b>：接在 Laser CHOP 後面。<b class="warn-t">建立時 Active 就是開的、Type 預設是 EtherDream</b>：先關掉 Active，選好 Type，把 Red / Green / Blue Scale 調到 0.1～0.2，再打開 Active。細節見第 10 章。</li>
+  </ol>
+  <div class="grid2">
+    <div class="card"><div class="lbl">參數面板 · 拖曳指定</div><p>要讓參數指向某顆節點，直接把那顆節點拖到參數欄上放開。Laser CHOP 的 POP 欄就是這樣填的。</p></div>
+    <div class="card"><div class="lbl">參數面板 · 參數的英文名</div><p>滑鼠停在參數名稱上，會顯示它在程式裡的名字，例如 Step Size 是 <code>stepsize</code>。附錄 A 的參數速查用的就是這個名字。</p></div>
+    <div class="card"><div class="lbl">學生版的 laser_rig</div><p><code>laser_rig</code> 就是把第 3、4 步包成一個元件，再加上 Output（送出到雷射）、Dimmer、Device Type 這些開關。元件沒反應時，照上面 4 步自己接一條，就能分辨是元件的問題還是器材的問題。</p></div>
+  </div>
+</section>
+
 <section id="flow">
   <div class="sec-no"><b>07</b>軟體 · POP 網路</div>
   <h2>一顆一顆接起來：POP 雷射網路</h2>
@@ -650,6 +776,33 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus::-moz-range-th
   <div class="sec-no"><b>08</b>軟體 · 模擬</div>
   <h2>拉參數，看雷射怎麼畫</h2>
   <p>模擬器用和 Laser CHOP 相同的規則產生 sample。換圖形、調參數，看「每秒重畫」有沒有掉到 50 以下。</p>
+  <h3>Laser CHOP 的參數：先找「常調」</h3>
+  <div class="tdpanel"><div class="tdp-head">Laser<span>laser1</span></div><div class="tdp-tabs" role="tablist"><button type="button" role="tab" aria-selected="false" aria-controls="tdp_laser">Laser</button><button type="button" role="tab" aria-selected="true" aria-controls="tdp_scan">Scanning</button><button type="button" role="tab" aria-selected="false" aria-controls="tdp_color">Color</button></div><div role="tabpanel" id="tdp_laser" hidden><div class="tdp-row"><span>Active</span><span class="tg must">必設</span></div><div class="tdp-row"><span>Source OP</span><span class="tg must">必設</span></div><div class="tdp-row"><span>POP</span><span class="tg must">必設</span></div><div class="tdp-row"><span>Output Sample Rate</span><span class="tg must">必設</span></div><div class="tdp-row"><span>Swap Output</span><span class="tg skip">不用動</span></div><button type="button" class="tdp-row" data-goto="xform"><span>X Scale</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="xform"><span>Y Scale</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="xform"><span>Rotate</span><span class="tg tune">常調 →</span></button><div class="tdp-row"><span>Camera</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Update Method</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Frame Start Pulse</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Debug Channel</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Corner Attribute Name</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Corner Hold Add Attribute Name</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Corner Hold Factor Attribute Name</span><span class="tg skip">不用動</span></div></div><div role="tabpanel" id="tdp_scan"><button type="button" class="tdp-row" data-goto="step"><span>Step Size</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="bstep"><span>Blanking Step Size</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="hold"><span>Minimum Corner Hold</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="hold"><span>Maximum Corner Hold</span><span class="tg tune">常調 →</span></button><div class="tdp-row"><span>Corner Hold Lookup CHOP</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Closed Shape Overlap</span><span class="tg skip">不用動</span></div></div><div role="tabpanel" id="tdp_color" hidden><button type="button" class="tdp-row" data-goto="rgb"><span>Red Scale</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="rgb"><span>Green Scale</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="rgb"><span>Blue Scale</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="blank"><span>Pre Blanking On Delay</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="blank"><span>Post Blanking On Delay</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="blank"><span>Pre Blanking Off Delay</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="blank"><span>Post Blanking Off Delay</span><span class="tg tune">常調 →</span></button><button type="button" class="tdp-row" data-goto="cdelay"><span>Color Delay</span><span class="tg tune">常調 →</span></button><div class="tdp-row"><span>Interpolate Colors</span><span class="tg skip">不用動</span></div><div class="tdp-row"><span>Brightness Curve Lookup CHOP</span><span class="tg skip">不用動</span></div></div></div>
+  <p class="note">和 TD 的 Laser CHOP 參數面板同樣排列。點「常調」跳到它的參數卡。</p>
+  <div class="pcards"><div class="pcard" data-card="step"></div><div class="pcard" data-card="bstep"></div><div class="pcard" data-card="hold"></div><div class="pcard" data-card="blank"></div><div class="pcard" data-card="cdelay"></div><div class="pcard" data-card="rgb"></div><div class="pcard" data-card="xform"></div></div>
+  <h3>效果配方</h3>
+  <div class="recipes"><div><b>看得到筆在畫</b><span class="note">Blanking Step Size 調小</span><button type="button" data-goto="bstep" data-preset="1">試試看</button></div><div><b>轉角變成亮點</b><span class="note">Maximum Corner Hold 調大</span><button type="button" data-goto="hold" data-preset="2">試試看</button></div><div><b>線頭線尾的亮點</b><span class="note">Pre Blanking On、Post Blanking Off 調大</span><button type="button" data-goto="blank" data-preset="1">試試看</button></div><div><b>拖尾殘影</b><span class="note">Color Delay 不為 0</span><button type="button" data-goto="cdelay" data-preset="1">試試看</button></div></div>
+  <p class="note">亮點會讓能量集中在一點：有人在場時不要用，亮度先調低。</p>
+  <h3>出問題時怎麼調：參數共用同一個時間預算</h3>
+  <div class="pcard" id="sym">
+    <div class="budget-key"><span><i style="background:var(--g)"></i>出光走路</span><span><i style="background:var(--accent)"></i>原地停留（轉角、線頭線尾）</span><span><i style="background:var(--blank)"></i>關光換筆</span><span>│ 超過這條 = 低於 50 Hz，開始閃</span></div>
+    <div class="sym-btns" role="group" aria-label="選一個症狀">
+      <button type="button" data-s="flick" aria-pressed="true">閃爍很強烈</button>
+      <button type="button" data-s="round" aria-pressed="false">轉角變圓、線條彎曲</button>
+      <button type="button" data-s="bright" aria-pressed="false">角落有亮點</button>
+      <button type="button" data-s="ends" aria-pressed="false">線頭線尾有亮點</button>
+      <button type="button" data-s="tail" aria-pressed="false">拖尾或缺口</button>
+      <button type="button" data-s="dim" aria-pressed="false">線太暗</button>
+    </div>
+    <div class="sym-pair">
+      <figure><canvas id="sym_a" width="400" height="400"></canvas><div class="budget" id="sym_ba"></div><figcaption><span>問題</span><b id="sym_ha">–</b></figcaption></figure>
+      <figure><canvas id="sym_b" width="400" height="400"></canvas><div class="budget" id="sym_bb"></div><figcaption><span>調整後</span><b id="sym_hb">–</b></figcaption></figure>
+    </div>
+    <div class="sym-fix" id="sym_fix"></div>
+    <p class="pcard-one" id="sym_cost"></p>
+    <p class="note">模擬器估算，和 TD 實測約差 5%；轉角彎曲的程度依雷射機而定，這裡是示意。</p>
+  </div>
+  <h3>綜合練習：全部參數一起看</h3>
   <div class="lab" id="labbox">
     <div class="scope">
       <canvas id="sc" width="640" height="640" aria-label="雷射模擬畫面"></canvas>
@@ -752,7 +905,7 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus::-moz-range-th
         <input type="range" id="galvo" min="8000" max="60000" step="1000" value="30000"><small>振鏡追不上指令時，轉角變圓。角點停留就是在等它追上。</small></div>
     </div>
   </div>
-  <p class="note">模擬器依實測校準：TD 中半徑 1 的圓加 1×1 矩形，48 kHz 預設參數時每圈約 340 sample。振鏡慣性是示意模型，實際行為依雷射機而定。</p>
+  <p class="note">模擬器依實測校準：TD 中半徑 1 的圓加 1×1 矩形，48 kHz 預設參數時每圈約 390 sample（每秒重畫 122 次）。振鏡慣性是示意模型，實際行為依雷射機而定。</p>
   <details>
     <summary>TD 範例 laser_patterns 的參數與內部</summary>
     <div class="tbl"><table>
@@ -880,11 +1033,11 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus::-moz-range-th
     <thead><tr><th>症狀</th><th>先檢查</th></tr></thead>
     <tbody>
       <tr><td>Device 選單是空的</td><td>USB 有沒有接好、電源燈有沒有亮；先關掉其他使用中的 Laser Device CHOP，再按 Scan；舊版 Windows 要裝 WinUSB 驅動</td></tr>
-      <tr><td>TD 沒錯誤，但完全沒光</td><td>雷射機是否在 ILDA 模式、鑰匙與 interlock、RGB Scale 是否為 0、Laser CHOP 的 Active、POP 是否有 Color</td></tr>
+      <tr><td>TD 沒錯誤，但完全沒光</td><td>雷射機是否在 ILDA 模式、鑰匙與 interlock、RGB Scale 是否為 0、Laser CHOP 的 Active、POP 是否有 Color<span class="gochips"><button type="button" data-goto="rgb">RGB Scale</button></span></td></tr>
       <tr><td>圖形左右或上下顛倒</td><td>在 Laser Device CHOP 之前用 Math CHOP 把 x 或 y 乘上 −1（背投或鏡面反射時常見）。不要用負的 X/Y Scale</td></tr>
-      <tr><td>閃爍</td><td>每秒重畫太低：減少筆畫、曲線改導引點、縮小圖形</td></tr>
-      <tr><td>轉角變圓、角落過亮</td><td>Corner Hold 太小或太大；取樣率超過雷射機的掃描速度</td></tr>
-      <tr><td>線段頭尾有拖尾或缺口</td><td>調 Color Delay 與 blanking 參數</td></tr>
+      <tr><td>閃爍</td><td>每秒重畫太低：減少筆畫、曲線改導引點、縮小圖形<span class="gochips"><button type="button" data-goto="step">Step Size</button><button type="button" data-goto="bstep">Blanking Step Size</button></span></td></tr>
+      <tr><td>轉角變圓、角落過亮</td><td>Corner Hold 太小或太大；取樣率超過雷射機的掃描速度<span class="gochips"><button type="button" data-goto="hold">Corner Hold</button></span></td></tr>
+      <tr><td>線段頭尾有拖尾或缺口</td><td>調 Color Delay 與 blanking 參數<span class="gochips"><button type="button" data-goto="cdelay">Color Delay</button><button type="button" data-goto="blank">Blanking 延遲</button></span></td></tr>
       <tr><td>操作後畫面慢半拍</td><td>Queue Time 太長</td></tr>
       <tr><td>USB 裝置無法辨識（燈亮但系統認不到）</td><td>依官方說明重新燒錄 Helios 韌體</td></tr>
     </tbody>
@@ -1018,12 +1171,16 @@ function shapes(o){
   }
   return out;
 }
+const BCAL=[[0.0002,3.41],[0.0005,3.04],[0.001,2.04],[0.002,1.96],[0.005,1.76],[0.01,1.54],[0.02,1.4]];
+function bstepCal(b){const L=Math.log;if(b<=BCAL[0][0])return BCAL[0][1];for(let i=1;i<BCAL.length;i++){const[a0,k0]=BCAL[i-1],[a1,k1]=BCAL[i];if(b<=a1)return k0+(k1-k0)*(L(b)-L(a0))/(L(a1)-L(a0));}return BCAL[BCAL.length-1][1];}
 function compute(o){
   const R=o.rate, dS=o.step*192000/R, smp=[];
   const n=ms=>Math.max(0,Math.round(ms*R/1000));
   const push=(x,y,k,c)=>smp.push({x,y,k,c}); // k: 0 lit, 1 hold, 2 blank
   const st=shapes(o); let cur=null;
-  const dB=o.bstep*192000/R; // blank move: Blanking Step Size per 192 kHz internal step (verified in TD at 30k and 48k)
+  // blank move: TD moves less per blank step than a linear model at small Blanking Step Size.
+  // Multiplier measured in TD 2025.33230 (30 kHz, circle + rectangle x 2): 0.0002→3.41 … 0.01→1.54.
+  const dB=o.bstep*bstepCal(o.bstep)*192000/R;
   let curCol=null;
   const blankTo=(p,nextCol)=>{
     for(let i=0;i<n(o.pbon);i++) push(cur[0],cur[1],1,curCol);   // preblankon: still lit, waiting at the end point
@@ -1656,6 +1813,209 @@ raf=requestAnimationFrame(loop);
   prep(); draw(); requestAnimationFrame(tick);
 })();
 </script>
+<script>
+// Parameter cards (chapter 08): one Laser CHOP parameter group per card, built from CARDS below.
+// Visuals come from LaserSim.compute (the chapter 08 simulator, calibrated to TD at 30 kHz, circle + rectangle x 2).
+// Readouts: `td` table or `readN` fit = TD measurements (2026-11-23); otherwise the simulator (matches TD within ~5%).
+(function(){
+  if(!window.LaserSim) return;
+  const $=id=>document.getElementById(id);
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const BASE={copies:2,rate:30000,galvo:30000};
+  const TD_BASE=449;                                   // TD: samples per cycle at all defaults (30 kHz, demo x2)
+  const lerpLog=(tab,v)=>{                              // interpolate a measured [[value,samples],...] table
+    const L=x=>Math.log(Math.max(x,1e-6));
+    if(v<=tab[0][0]) return tab[0][1];
+    for(let i=1;i<tab.length;i++){const[a0,n0]=tab[i-1],[a1,n1]=tab[i];
+      if(v<=a1){const t=(L(v)-L(a0))/(L(a1)-L(a0)); return n0+(n1-n0)*t;}}
+    return tab[tab.length-1][1];
+  };
+
+  const CARDS={
+    step:{title:'Step Size',rows:[{k:'step',label:'Step Size',min:0.002,max:0.04,log:true,def:0.01}],
+      presets:[['預設 0.01',{step:0.01}],['又亮又直 0.003',{step:0.003}],['快但暗 0.03',{step:0.03}]],
+      line:'出光時每一步走多遠。<b>調小 → 線更亮更直、一圈變長；調大 → 一圈變快、線變暗。</b>',
+      td:{step:[[0.002,1646],[0.003,1148],[0.005,748],[0.01,449],[0.02,299],[0.03,249],[0.04,225]]},
+      dim:v=>Math.min(1,Math.pow(0.01/v.step,0.6))},
+    bstep:{title:'Blanking Step Size',rows:[{k:'bstep',label:'Blanking Step Size',min:0.0002,max:0.02,log:true,def:0.01}],
+      presets:[['預設 0.01',{bstep:0.01}],['畫圖效果 0.0002',{bstep:0.0002}]],
+      line:'關光時每一步走多遠。<b>調小 → 關光走得慢 → 一圈變長 → 看得到筆在畫。</b>',
+      td:{bstep:[[0.0002,1661],[0.0005,962],[0.001,818],[0.002,613],[0.005,490],[0.01,449],[0.02,420]]},
+},
+    hold:{title:'Corner Hold',rows:[{k:'minhold',label:'Minimum Corner Hold',min:0,max:1,def:0.05},{k:'hold',label:'Maximum Corner Hold',min:0,max:2,def:0.2}],
+      presets:[['預設',{minhold:0.05,hold:0.2}],['不停留',{minhold:0,hold:0}],['角落亮點',{minhold:0.05,hold:1.5}]],
+      line:'轉角停多久，讓振鏡追上。<b>太小 → 轉角被切圓；太大 → 轉角變成亮點、一圈變長。</b>',
+      base:{galvo:9000}, note:'振鏡慣性為示意，實際依雷射機而定。',
+      readN:v=>Math.round(409+80*v.minhold+180*Math.max(v.hold,v.minhold)+210*Math.max(0,v.minhold-0.05))},
+    blank:{title:'Blanking 延遲',rows:[
+        {k:'pbon',label:'Pre Blanking On Delay',min:0,max:0.6,def:0.11},{k:'pobon',label:'Post Blanking On Delay',min:0,max:0.6,def:0.074},
+        {k:'pboff',label:'Pre Blanking Off Delay',min:0,max:0.6,def:0.185},{k:'poboff',label:'Post Blanking Off Delay',min:0,max:0.6,def:0.074}],
+      presets:[['預設',{pbon:0.11,pobon:0.074,pboff:0.185,poboff:0.074}],['線頭線尾亮點',{pbon:0.5,pobon:0.074,pboff:0.185,poboff:0.5}],['全部 0',{pbon:0,pobon:0,pboff:0,poboff:0}]],
+      line:'換筆前後原地停多久（ms）。<b>亮著停（Pre On、Post Off）→ 線頭線尾出現亮點；暗著停（Post On、Pre Off）→ 只多花時間。</b>'},
+    cdelay:{title:'Color Delay',rows:[{k:'cdelay',label:'Color Delay',min:-0.5,max:0.5,def:0}],
+      presets:[['預設 0',{cdelay:0}],['拖尾 0.3',{cdelay:0.3}],['提早 −0.3',{cdelay:-0.3}]],
+      line:'顏色比位置早或晚多少 ms。<b>不是 0 → 一端缺一段、另一端多一條拖尾。</b>',
+      extra:(S,v)=>[[Math.round(v.cdelay*S.R/1000),'顏色偏移 sample']]},
+    rgb:{title:'Red / Green / Blue Scale',views:['eye'],rows:[{k:'rs',label:'Red Scale',min:0,max:1,def:1},{k:'gs',label:'Green Scale',min:0,max:1,def:1},{k:'bs',label:'Blue Scale',min:0,max:1,def:1}],
+      presets:[['預設 1',{rs:1,gs:1,bs:1}],['開場暗光 0.15',{rs:0.15,gs:0.15,bs:0.15}],['只剩紅',{rs:1,gs:0,bs:0}]],
+      line:'三色各自的強度，乘在 POP 的 Color 上。<b>開場先調到 0.1～0.2，確認路徑後再加亮。</b>', noread:true},
+    xform:{title:'X Scale · Y Scale · Rotate',views:['eye'],rows:[{k:'xs',label:'X Scale',min:0,max:1.5,def:1},{k:'ys',label:'Y Scale',min:0,max:1.5,def:1},{k:'rot',label:'Rotate',min:-180,max:180,def:0}],
+      presets:[['預設',{xs:1,ys:1,rot:0}],['壓扁 0.5',{xs:1,ys:0.5,rot:0}],['轉 45°',{xs:1,ys:1,rot:45}]],
+      line:'整個輸出一起縮放、旋轉。<b>換場地時調這裡；縮小也會讓一圈變短。</b>',
+      strokes:v=>LaserSim.strokes(BASE).map(s=>({...s,pts:s.pts.map(p=>[p[0]*v.xs,p[1]*v.ys,p[2]])}))}
+  };
+
+  function make(box){
+    const id=box.dataset.card, cfg=CARDS[id]; if(!cfg) return;
+    const views=cfg.views||['eye','path'];
+    const v={}; cfg.rows.forEach(r=>v[r.k]=r.def);
+    const fmt=(r,x)=>r.max>=10?Math.round(x)+'°':(Math.abs(x)<0.001&&x!==0?x.toFixed(4):(r.log&&x<0.01?x.toFixed(4):x.toFixed(3)));
+    const toR=(r,x)=>r.log?Math.round((Math.log(x)-Math.log(r.min))/(Math.log(r.max)-Math.log(r.min))*1000):Math.round((x-r.min)/(r.max-r.min)*1000);
+    const fromR=(r,t)=>r.log?Math.exp(Math.log(r.min)+(Math.log(r.max)-Math.log(r.min))*t/1000):r.min+(r.max-r.min)*t/1000;
+    box.innerHTML='<div class="pcard-title">'+cfg.title+'</div>'+
+      '<div class="pcard-pars">'+cfg.rows.map(r=>'<div class="tdpar"><label for="pc_'+id+'_'+r.k+'">'+r.label+'</label><output id="pc_'+id+'_'+r.k+'_v"></output><input type="range" id="pc_'+id+'_'+r.k+'" min="0" max="1000"></div>').join('')+'</div>'+
+      '<div class="pcard-vis">'+views.map(w=>'<figure><canvas width="400" height="400" data-view="'+w+'"></canvas><figcaption>'+(w==='eye'?'人眼看到（真實速度）':'振鏡走的路：每個點是一個 sample · 灰 = 關光 · 橘 = 原地停留')+'</figcaption></figure>').join('')+'</div>'+
+      (cfg.noread?'':'<div class="pcard-read"><div><b data-r="n">–</b><span>每圈 sample</span></div><div><b data-r="hz">–</b><span>每秒重畫</span></div><span class="tag" data-r="tag"></span></div>')+
+      '<div class="pcard-btns">'+cfg.presets.map((p,i)=>'<button type="button" data-p="'+i+'">'+p[0]+'</button>').join('')+'</div>'+
+      '<p class="pcard-one">'+cfg.line+'</p>'+(cfg.note?'<p class="note">'+cfg.note+'</p>':'');
+    const cvs=[...box.querySelectorAll('canvas')], ctx=cvs.map(c=>c.getContext('2d'));
+    let S=null, pos=0, last=performance.now(), vis=false;
+    const xf=(x,y)=>{if(id!=='xform') return [x,y]; const a=v.rot*Math.PI/180, X=x, Y=y; return [X*Math.cos(a)-Y*Math.sin(a), X*Math.sin(a)+Y*Math.cos(a)];};
+    const mx=(c,x)=>(x*0.44+0.5)*c.width, my=(c,y)=>(0.5-y*0.44)*c.height;
+    const col=c=>{ if(id!=='rgb') return css('--'+c);
+      const base=c==='g'?[61,220,132]:[255,90,90], k=[v.rs,v.gs,v.bs], rgb=c==='g'?[base[0]*k[0]*0.3,base[1]*k[1],base[2]*k[2]*0.6]:[base[0]*k[0],base[1]*k[1]*0.35,base[2]*k[2]*0.35];
+      return 'rgb('+rgb.map(x=>Math.round(Math.min(255,x))).join(',')+')';};
+    function samplesN(){
+      if(cfg.readN) return cfg.readN(v);
+      if(cfg.td){const k=Object.keys(cfg.td)[0]; return Math.round(lerpLog(cfg.td[k],v[k]));}
+      return Math.round(S.N*TD_BASE/LaserSim.compute(BASE).N);   // simulator, scaled to TD's default
+    }
+    function build(){
+      const o=Object.assign({},BASE,cfg.base||{},v,cfg.strokes?{strokes:cfg.strokes(v)}:{});
+      S=LaserSim.compute(o);
+      cfg.rows.forEach(r=>{$('pc_'+id+'_'+r.k+'_v').textContent=fmt(r,v[r.k]); $('pc_'+id+'_'+r.k).value=toR(r,v[r.k]);});
+      if(!cfg.noread){
+        const n=samplesN(), hz=S.R/n;
+        box.querySelector('[data-r=n]').textContent=n; box.querySelector('[data-r=hz]').textContent=hz.toFixed(0)+' Hz';
+        const t=box.querySelector('[data-r=tag]');
+        const ex=cfg.extra?cfg.extra(S,v):null;
+        if(ex){t.textContent=ex[0][1]+' '+ex[0][0]; t.className='tag'+(ex[0][0]?' draw':'');}
+        else{t.textContent=hz>=50?'穩定的圖形':'看得到筆在畫'; t.className='tag'+(hz<50?' draw':'');}
+      }
+      box.querySelectorAll('.pcard-btns button').forEach(b=>{const p=cfg.presets[+b.dataset.p][1];
+        b.setAttribute('aria-pressed',String(Object.keys(p).every(k=>Math.abs(p[k]-v[k])<=Math.abs(p[k])*0.02+1e-9)));});
+      cvs.forEach((c,i)=>{ if(c.dataset.view==='path') drawPath(c,ctx[i]); else {ctx[i].globalAlpha=1; ctx[i].fillStyle=css('--scope-bg'); ctx[i].fillRect(0,0,c.width,c.height);} });
+    }
+    function drawPath(c,X){
+      X.globalAlpha=1; X.fillStyle=css('--scope-bg'); X.fillRect(0,0,c.width,c.height);
+      X.lineWidth=1.4; X.globalAlpha=0.55;
+      for(let j=1;j<S.N;j++){const k=S.on[j]; if(!k) continue; const[a,b]=xf(S.gp[j*2-2],S.gp[j*2-1]),[p,q]=xf(S.gp[j*2],S.gp[j*2+1]);
+        X.strokeStyle=col(k); X.beginPath(); X.moveTo(mx(c,a),my(c,b)); X.lineTo(mx(c,p),my(c,q)); X.stroke();}
+      X.globalAlpha=1;
+      for(let j=0;j<S.N;j++){const s=S.smp[j]; if(s.k===1) continue; const[a,b]=xf(s.x,s.y);
+        X.fillStyle=s.k===2?'#9d9d98':col(s.c); X.beginPath(); X.arc(mx(c,a),my(c,b),s.k===2?1.5:1.7,0,7); X.fill();}
+      for(let j=0;j<S.N;){ if(S.smp[j].k!==1){j++;continue;} let n=0; const s=S.smp[j]; while(j<S.N&&S.smp[j].k===1&&S.smp[j].x===s.x&&S.smp[j].y===s.y){n++;j++;}
+        const[a,b]=xf(s.x,s.y); X.fillStyle=css('--accent'); X.globalAlpha=0.85; X.beginPath(); X.arc(mx(c,a),my(c,b),2+Math.sqrt(n)*1.4,0,7); X.fill(); X.globalAlpha=1;}
+    }
+    function frame(now){
+      const dt=Math.min(0.05,(now-last)/1000); last=now;
+      if(vis&&S){ const dim=cfg.dim?cfg.dim(v):1;
+        cvs.forEach((c,i)=>{ if(c.dataset.view!=='eye') return; const E=ctx[i];
+          E.globalAlpha=1-Math.exp(-dt/0.035); E.fillStyle=css('--scope-bg'); E.fillRect(0,0,c.width,c.height);
+          const n=Math.round(S.R*dt); E.globalAlpha=dim; E.lineWidth=2.2;
+          for(let s=0;s<n;s++){const j=Math.floor(pos+s+1)%S.N, i2=(j-1+S.N)%S.N, k=S.on[j]; if(!k) continue;
+            const[a,b]=xf(S.gp[i2*2],S.gp[i2*2+1]),[p,q]=xf(S.gp[j*2],S.gp[j*2+1]);
+            E.strokeStyle=col(k); E.beginPath(); E.moveTo(mx(c,a),my(c,b)); E.lineTo(mx(c,p),my(c,q)); E.stroke();}
+          for(let s=0;s<n;s++){const j=Math.floor(pos+s+1)%S.N; if(S.smp[j].k!==1||!S.on[j]) continue; const[a,b]=xf(S.gp[j*2],S.gp[j*2+1]);
+            E.fillStyle=col(S.on[j]); E.globalAlpha=0.25*dim; E.beginPath(); E.arc(mx(c,a),my(c,b),3.5,0,7); E.fill(); E.globalAlpha=dim;}
+        });
+        pos=(pos+Math.round(S.R*dt))%S.N;
+      }
+      requestAnimationFrame(frame);
+    }
+    cfg.rows.forEach(r=>$('pc_'+id+'_'+r.k).addEventListener('input',e=>{v[r.k]=fromR(r,+e.target.value); build();}));
+    box.querySelectorAll('.pcard-btns button').forEach(b=>b.addEventListener('click',()=>{Object.assign(v,cfg.presets[+b.dataset.p][1]); build();}));
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(box);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+    new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    build(); requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('.pcard[data-card]').forEach(make);
+  // TD panel index + FAQ chips: jump to a card
+  document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{
+    const t=document.querySelector('.pcard[data-card="'+b.dataset.goto+'"]'); if(!t) return;
+    t.scrollIntoView({behavior:'smooth',block:'start'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+    if(b.dataset.preset){const p=t.querySelector('.pcard-btns [data-p="'+b.dataset.preset+'"]'); if(p) p.click();}}));
+  document.querySelectorAll('.tdpanel [role=tab]').forEach(t=>t.addEventListener('click',()=>{
+    const p=t.closest('.tdpanel'); p.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+    p.querySelectorAll('[role=tabpanel]').forEach(x=>x.hidden=x.id!==t.getAttribute('aria-controls'));}));
+})();
+</script>
+<script>
+// Symptom → fix: the same Laser CHOP sample budget, before and after (chapter 08).
+(function(){
+  const box=document.getElementById('sym'); if(!box||!window.LaserSim) return;
+  const $=id=>document.getElementById(id), css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const B={rate:30000,galvo:30000,copies:2};
+  const SYM={
+    flick:{a:{copies:4,step:0.004},b:{copies:4,step:0.016,bstep:0.02,minhold:0.03,hold:0.1},
+      fix:[['step','Step Size 0.004 → 0.016 ↑'],['bstep','Blanking Step Size 0.01 → 0.02 ↑'],['hold','Corner Hold 0.2 → 0.1 ↓']],
+      cost:'代價：<b>線變暗、轉角稍圓。</b>也可以縮小圖形（X/Y Scale）或減少筆畫。'},
+    round:{a:{galvo:9000,minhold:0,hold:0},b:{galvo:9000,minhold:0.05,hold:0.6},
+      fix:[['hold','Maximum Corner Hold 0 → 0.6 ↑'],['step','或 Step Size 調小']],
+      cost:'代價：<b>轉角多停一下，一圈變長，可能開始閃。</b>'},
+    bright:{a:{minhold:0.5,hold:1.5},b:{},
+      fix:[['hold','Minimum 0.5 → 0.05、Maximum 1.5 → 0.2 ↓']],
+      cost:'代價：<b>調太低，轉角又會變圓。</b>'},
+    ends:{a:{pbon:0.5,poboff:0.5},b:{},
+      fix:[['blank','Pre Blanking On 0.5 → 0.11 ↓'],['blank','Post Blanking Off 0.5 → 0.074 ↓']],
+      cost:'代價：<b>調太低，線頭線尾會缺一段。</b>'},
+    tail:{a:{cdelay:0.3},b:{},
+      fix:[['cdelay','Color Delay 0.3 → 0']],
+      cost:'不花時間：<b>只是顏色和位置對齊。</b>不同雷射機的最佳值不同，往反方向慢慢調。'},
+    dim:{a:{step:0.03},b:{step:0.008},
+      fix:[['step','Step Size 0.03 → 0.008 ↓'],['rgb','或 RGB Scale 調高']],
+      cost:'代價：<b>一圈變長，可能開始閃。</b>'}
+  };
+  const cv=[$('sym_a'),$('sym_b')], cx=cv.map(c=>c.getContext('2d'));
+  let S=[null,null], pos=[0,0], last=performance.now(), vis=false, cur='flick';
+  const mx=(c,x)=>(x*0.44+0.5)*c.width, my=(c,y)=>(0.5-y*0.44)*c.height;
+  function bar(el,S,max){
+    let l=0,h=0,b=0; S.smp.forEach(s=>s.k===0?l++:s.k===1?h++:b++);
+    const w=n=>(n/max*100).toFixed(2)+'%';
+    el.innerHTML='<i class="lit" style="width:'+w(l)+'"></i><i class="hold" style="width:'+w(h)+'"></i><i class="blk" style="width:'+w(b)+'"></i><em style="left:'+w(S.R/50)+'"></em>';
+  }
+  function build(){
+    const d=SYM[cur];
+    S=[LaserSim.compute(Object.assign({},B,d.a)),LaserSim.compute(Object.assign({},B,d.b))];
+    const max=Math.max(S[0].N,S[1].N,S[0].R/50)*1.08;
+    bar($('sym_ba'),S[0],max); bar($('sym_bb'),S[1],max);
+    $('sym_ha').textContent=Math.round(S[0].R/S[0].N)+' Hz'; $('sym_hb').textContent=Math.round(S[1].R/S[1].N)+' Hz';
+    $('sym_fix').innerHTML=d.fix.map(f=>'<button type="button" data-goto="'+f[0]+'">'+f[1]+'</button>').join('');
+    $('sym_fix').querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.pcard[data-card="'+b.dataset.goto+'"]'); if(t){t.scrollIntoView({behavior:'smooth',block:'start'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');}}));
+    $('sym_cost').innerHTML=d.cost;
+    box.querySelectorAll('.sym-btns button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===cur)));
+    cx.forEach((X,i)=>{X.globalAlpha=1; X.fillStyle=css('--scope-bg'); X.fillRect(0,0,cv[i].width,cv[i].height);}); pos=[0,0];
+  }
+  function frame(now){
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(vis&&S[0]) S.forEach((s,i)=>{const c=cv[i], E=cx[i];
+      E.globalAlpha=1-Math.exp(-dt/0.035); E.fillStyle=css('--scope-bg'); E.fillRect(0,0,c.width,c.height);
+      const n=Math.round(s.R*dt), dim=Math.min(1,Math.pow(0.01/(i?SYM[cur].b.step||0.01:SYM[cur].a.step||0.01),0.6));
+      E.lineWidth=2.2; E.globalAlpha=dim;
+      for(let k=0;k<n;k++){const j=Math.floor(pos[i]+k+1)%s.N, p=(j-1+s.N)%s.N, col=s.on[j]; if(!col) continue;
+        E.strokeStyle=css('--'+col); E.beginPath(); E.moveTo(mx(c,s.gp[p*2]),my(c,s.gp[p*2+1])); E.lineTo(mx(c,s.gp[j*2]),my(c,s.gp[j*2+1])); E.stroke();}
+      for(let k=0;k<n;k++){const j=Math.floor(pos[i]+k+1)%s.N; if(s.smp[j].k!==1||!s.on[j]) continue;
+        E.fillStyle=css('--'+s.on[j]); E.globalAlpha=0.25*dim; E.beginPath(); E.arc(mx(c,s.gp[j*2]),my(c,s.gp[j*2+1]),3.5,0,7); E.fill(); E.globalAlpha=dim;}
+      pos[i]=(pos[i]+n)%s.N;});
+    requestAnimationFrame(frame);
+  }
+  box.querySelectorAll('.sym-btns button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s; build();}));
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(box);
+  build(); requestAnimationFrame(frame);
+})();
+</script>
+
 
 
 
