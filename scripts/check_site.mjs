@@ -94,7 +94,7 @@ for (const f of tracked) {
   if (/\.(mp4|mov|webm)$/i.test(f)) {
     const mb = fs.statSync(path.join(ROOT, f)).size / 1048576;
     if (mb > 5) warn(`${f}：影片 ${mb.toFixed(1)}MB，超過 5MB（長影片建議改嵌入 YouTube／Vimeo）`);
-  } else if (/^assets\/images\/.*\.(jpe?g|png)$/i.test(f) && !/og\.jpg$/.test(f)) {
+  } else if (/^assets\/images\/.*\.(jpe?g|png)$/i.test(f) && !/\/og(-[\w-]+)?\.jpg$/.test(f)) {
     warn(`${f}：作品圖建議轉成 WebP（scripts/convert_project.py）`);
   }
 }

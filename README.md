@@ -101,6 +101,8 @@ PB.github.io/
 
 `index.html` `<head>` 內有社群分享預覽（og:*、twitter:*）與結構化資料（`application/ld+json`, `@type: Person`），全部指向正式網址 `https://k591238.github.io/PB.github.io/`。**修改網址、標題、簡介、大頭照時，這些標記要跟著同步更新**，否則社群分享卡片或 Google 的理解會跟實際內容不一致。
 
+首頁分享預覽圖是 `assets/images/og-home.jpg`（1200×630，首頁畫面截圖：大字名字＋鳥群動畫，2026-11-29 使用者從 3 張草稿中選定）。JSON-LD 的 `image` 和 About 頭像仍是 `profile.webp`（個人照片）。原本分享圖用直式頭像，在 FB／LINE 的橫式大卡片會被裁成一條。
+
 ### ⚠️ robots.txt 的已知限制
 
 `robots.txt` 依照協定規範**只在網域根目錄有效**（`https://k591238.github.io/robots.txt`）。因為本專案是 Project site，實際內容跑在 `/PB.github.io/` 路徑下，repo 裡的 `robots.txt` 只會被服務在 `https://k591238.github.io/PB.github.io/robots.txt`——**這不是搜尋引擎承認的正式位置，形同無效**。要讓它真正生效，必須另外建立一個名稱完全是 `k591238.github.io` 的新 repo 來佔用網域根目錄，目前尚未執行這一步。
@@ -691,6 +693,11 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 ---
 
 ## 📅 開發歷程紀錄
+
+### 2026-11-29（首頁分享預覽圖）
+
+1. 首頁 `og:image`／`twitter:image` 從直式頭像 `profile.webp` 改成 `assets/images/og-home.jpg`（1200×630 首頁截圖），補上 `og:image:width/height/alt`、`twitter:image:alt`。草稿有 3 張（首頁截圖、p6 演出照＋名字、頭像＋名字），使用者選首頁截圖。
+2. `check_site.mjs`：`og-*.jpg` 不再被當成「作品圖該轉 WebP」提醒。
 
 ### 2026-11-29（作品頁 inline style 整理成 class、CSS／JS 版本號）
 
