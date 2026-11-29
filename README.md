@@ -694,6 +694,12 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
+### 2026-11-29（首頁語言標記）
+
+1. 首頁 `<html lang>` 從 `en` 改 `zh-Hant`（避免台灣中文 Chrome 跳出「翻譯英文網頁」提示、跟標題和 `og:locale zh_TW` 一致）。純英文區塊另標 `lang="en"`：選單（頁首、手機選單，會複製到作品頁）、首頁大字、作品篩選按鈕、Music、About 左欄／名字／角色／Bio・CV 分頁按鈕／英文 Bio／英文 CV、手機版社群連結；Music 的「繫」標 `zh-Hant`。
+2. 注意：`style.css` 的 `.lang-btn:lang(zh-Hant)` 會吃到繼承的語言，所以 EN 按鈕外層（`.tab-nav`）要標 `lang="en"`，不然 EN 按鈕會換成中文字型。
+3. 驗證：作品列表與 About 畫面改前改後逐像素比對 0 差異。
+
 ### 2026-11-29（首頁分享預覽圖）
 
 1. 首頁 `og:image`／`twitter:image` 從直式頭像 `profile.webp` 改成 `assets/images/og-home.jpg`（1200×630 首頁截圖），補上 `og:image:width/height/alt`、`twitter:image:alt`。草稿有 3 張（首頁截圖、p6 演出照＋名字、頭像＋名字），使用者選首頁截圖。
