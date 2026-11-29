@@ -27,6 +27,14 @@ const site = JSON.parse(read('data/site.json'));
 const projects = JSON.parse(read('data/projects.json'));
 const BASE = site.baseUrl;
 
+// 列表顯示順序：先個人創作（展覽 → 表演 → 講座），再工作職位（協作 → Case）；
+// 同類別依年份新到舊，同類別同年份照 projects.json 裡的先後。新作品放在陣列任何位置都會自動排好。
+const CATEGORY_ORDER = ['exhibition', 'performance', 'events', 'collaboration', 'case'];
+const rank = c => (CATEGORY_ORDER.includes(c) ? CATEGORY_ORDER.indexOf(c) : CATEGORY_ORDER.length);
+const sortedProjects = projects.map((p, i) => [p, i])
+  .sort(([a, i], [b, j]) => rank(a.category) - rank(b.category) || (b.year || 0) - (a.year || 0) || i - j)
+  .map(([p]) => p);
+
 const esc = s => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -230,9 +238,9 @@ if (fs.existsSync(projDir)) {
 }
 
 // ── 2. 作品列表卡片 ──────────────────────────────────
-let cards = '', lastYear;
-for (const p of projects) {
-  if (p.year !== lastYear) { cards += `\n        <!-- ${p.year} -->\n`; lastYear = p.year; }
+let cards = '', lastCat;
+for (const p of sortedProjects) {
+  if (p.category !== lastCat) { cards += `\n        <!-- ${p.category} -->\n`; lastCat = p.category; }
   cards += `        <a class="work" href="projects/${p.id}/" data-project="${p.id}" data-category="${esc(p.category)}">
           <div class="work-inner">
             <img class="work-thumb" src="${esc(p.thumb)}" loading="lazy" alt="${esc(p.alt || p.title)}">

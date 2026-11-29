@@ -1,64 +1,5 @@
 [
   {
-    "id": "co4",
-    "title": "樓頂《自動販賣機》金獎首演",
-    "workName": "自動販賣機",
-    "year": 2026,
-    "meta": "Collaboration",
-    "category": "collaboration",
-    "thumb": "assets/images/projects/co4/thumb.webp",
-    "description": "樓頂小隊《自動販賣機》，第四屆桃園科技表演藝術獎金獎作品，2026 年 11 月於中原文創園區 14 倉首演。結合現場表演、即時動態捕捉、虛擬角色與手機互動，吳承儒（PB）擔任手機互動設計。",
-    "alt": "樓頂《自動販賣機》管理員在發光的自動販賣機旁",
-    "award": "第四屆桃園科技表演藝術獎 金獎",
-    "credit": {
-      "as": "contributor",
-      "role": "手機互動設計 Mobile Interaction Design",
-      "performer": false
-    },
-    "creators": [
-      "樓頂小隊"
-    ],
-    "events": [
-      {
-        "type": "Event",
-        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
-        "startDate": "2026-11-21T13:00+08:00",
-        "endDate": "2026-11-21T14:10+08:00",
-        "location": "中原文創園區 14 倉",
-        "address": "桃園市中壢區忠仁路33號",
-        "organizer": "桃園市政府文化局"
-      },
-      {
-        "type": "Event",
-        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
-        "startDate": "2026-11-21T16:00+08:00",
-        "endDate": "2026-11-21T17:10+08:00",
-        "location": "中原文創園區 14 倉",
-        "address": "桃園市中壢區忠仁路33號",
-        "organizer": "桃園市政府文化局"
-      },
-      {
-        "type": "Event",
-        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
-        "startDate": "2026-11-22T13:00+08:00",
-        "endDate": "2026-11-22T14:10+08:00",
-        "location": "中原文創園區 14 倉",
-        "address": "桃園市中壢區忠仁路33號",
-        "organizer": "桃園市政府文化局"
-      },
-      {
-        "type": "Event",
-        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
-        "startDate": "2026-11-22T16:00+08:00",
-        "endDate": "2026-11-22T17:10+08:00",
-        "location": "中原文創園區 14 倉",
-        "address": "桃園市中壢區忠仁路33號",
-        "organizer": "桃園市政府文化局"
-      }
-    ],
-    "note": "場次、場地、地址、主辦、演出長度 70 分鐘來自 Accupass 活動頁；照片三批：11/6–7 C-Lab 試演場（MOU）、11/19 彩排場與 11/20 貴賓場（中原文創園區 14 倉，使用者確認）"
-  },
-  {
     "id": "e2",
     "title": "繫 Sync",
     "year": 2026,
@@ -88,6 +29,65 @@
         "location": "glitch.home 2F 數位藝術實驗場",
         "address": "臺中市西區柳川東路二段58號",
         "organizer": "glitch 毛刺空間"
+      }
+    ]
+  },
+  {
+    "id": "e3",
+    "title": "鹹淡適中 Glub Glub",
+    "year": 2025,
+    "meta": "Exhibition",
+    "category": "exhibition",
+    "thumb": "assets/images/projects/e3/thumb.webp",
+    "description": "吳承儒、胡貽斐互動影像作品《鹹淡適中 Glub Glub》。將水域帶入城市，當觀眾靠近時，水邊的動植物隨身影浮現並隨動作變化，於金車文藝中心承德館及臺北白晝之夜展出。",
+    "credit": {
+      "as": "creator",
+      "role": "藝術家 Artist"
+    },
+    "creators": [
+      "胡貽斐 Hu Yi-Fei"
+    ],
+    "events": [
+      {
+        "type": "ExhibitionEvent",
+        "name": "2025 臺北數位藝術節──層疊的海平線",
+        "startDate": "2025-10-25",
+        "endDate": "2025-11-09",
+        "location": "金車文藝中心承德館 1F",
+        "address": "臺北市大同區承德路三段131號",
+        "organizer": "臺北數位藝術節"
+      },
+      {
+        "type": "ExhibitionEvent",
+        "name": "2025 臺北白晝之夜 Nuit Blanche Taipei",
+        "startDate": "2025-11-01",
+        "location": "花博園區花海廣場",
+        "organizer": "臺北數位藝術節"
+      }
+    ]
+  },
+  {
+    "id": "e1",
+    "title": "聽說 Whisper",
+    "year": 2024,
+    "meta": "Exhibition",
+    "category": "exhibition",
+    "thumb": "assets/images/projects/e1/thumb.webp",
+    "description": "吳承儒（PB）聲音裝置《聽說 Whisper》，2024 關渡光藝術節 X 後花園實驗場《燒聲》。資訊來源只有來自水管內的聲音，卻無法確定其真實性與具體內容。",
+    "youtubeId": "3zMIU6YjPEk",
+    "credit": {
+      "as": "creator",
+      "role": "藝術家 Artist"
+    },
+    "events": [
+      {
+        "type": "ExhibitionEvent",
+        "name": "2024 關渡光藝術節 X 後花園實驗場跨域展演《燒聲》",
+        "startDate": "2024-10-19",
+        "endDate": "2024-11-03",
+        "location": "國立臺北藝術大學 戰車草原",
+        "address": "臺北市北投區學園路1號",
+        "organizer": "關渡光藝術節"
       }
     ]
   },
@@ -148,70 +148,6 @@
     ]
   },
   {
-    "id": "c1",
-    "title": "101 手錶發表會商演",
-    "year": 2026,
-    "meta": "Case",
-    "category": "case",
-    "thumb": "assets/images/projects/c1/thumb.webp",
-    "description": "101 手錶發表會商業演出紀錄（2026 年 6 月 10 日），吳承儒（pen_bit）擔任 VJ，與 DJ 達巴斯胡祕 Tapas Humi 合作演出。",
-    "credit": {
-      "as": "contributor",
-      "role": "VJ"
-    },
-    "events": [
-      {
-        "type": "Event",
-        "name": "101 手錶發表會",
-        "startDate": "2026-06-10",
-        "location": "台北101 4樓 The One",
-        "address": "臺北市信義區市府路45號"
-      }
-    ]
-  },
-  {
-    "id": "co3",
-    "title": "樓頂《自動販賣機》– 階段性呈現",
-    "year": 2026,
-    "badge": "比賽場",
-    "meta": "Collaboration",
-    "category": "collaboration",
-    "thumb": "assets/images/projects/co3/thumb.webp",
-    "description": "樓頂小隊《自動販賣機》2026/03/27 第四屆桃園科技表演藝術獎比賽場，結合即時影像生成、新媒體藝術與劇場表演，吳承儒擔任影像技術。本作品獲文化部 115 年度扶植青年藝術發展補助支持。",
-    "credit": {
-      "as": "contributor",
-      "role": "影像技術"
-    },
-    "creators": [
-      "樓頂小隊"
-    ],
-    "note": "2026/03/27 第四屆桃園科技表演藝術獎比賽場（使用者確認），未對外公開，所以沒有活動資料；2026/11 金獎首演另做一頁 co4"
-  },
-  {
-    "id": "ev1",
-    "title": "PXP 2026 Artist Talk",
-    "year": 2026,
-    "meta": "Events",
-    "category": "events",
-    "thumb": "assets/images/projects/ev1/thumb.webp",
-    "description": "吳承儒（PB）於 PXP 2026 音像藝術節擔任藝術家短講講者與工作坊助教，以《創作過程中的思考：從觀察到呈現》為題，分享從日常觀察到作品呈現的創作脈絡。",
-    "credit": {
-      "as": "contributor",
-      "role": "藝術家短講講者、Workshop 助教 Speaker / Workshop TA"
-    },
-    "events": [
-      {
-        "type": "Event",
-        "name": "PXP 2026 — Perspectives × Public Visuals Audiovisual Arts Festival",
-        "startDate": "2026-08-22",
-        "endDate": "2026-08-23",
-        "location": "台北流行音樂中心 Live House D",
-        "address": "臺北市南港區市民大道八段99號",
-        "organizer": "Perspectives × Public Visuals"
-      }
-    ]
-  },
-  {
     "id": "p6",
     "title": "《新聲複樂之夜》視感認知 Visual Cognition",
     "workName": "視感認知 Visual Cognition",
@@ -262,92 +198,6 @@
     ]
   },
   {
-    "id": "e3",
-    "title": "鹹淡適中 Glub Glub",
-    "year": 2025,
-    "meta": "Exhibition",
-    "category": "exhibition",
-    "thumb": "assets/images/projects/e3/thumb.webp",
-    "description": "吳承儒、胡貽斐互動影像作品《鹹淡適中 Glub Glub》。將水域帶入城市，當觀眾靠近時，水邊的動植物隨身影浮現並隨動作變化，於金車文藝中心承德館及臺北白晝之夜展出。",
-    "credit": {
-      "as": "creator",
-      "role": "藝術家 Artist"
-    },
-    "creators": [
-      "胡貽斐 Hu Yi-Fei"
-    ],
-    "events": [
-      {
-        "type": "ExhibitionEvent",
-        "name": "2025 臺北數位藝術節──層疊的海平線",
-        "startDate": "2025-10-25",
-        "endDate": "2025-11-09",
-        "location": "金車文藝中心承德館 1F",
-        "address": "臺北市大同區承德路三段131號",
-        "organizer": "臺北數位藝術節"
-      },
-      {
-        "type": "ExhibitionEvent",
-        "name": "2025 臺北白晝之夜 Nuit Blanche Taipei",
-        "startDate": "2025-11-01",
-        "location": "花博園區花海廣場",
-        "organizer": "臺北數位藝術節"
-      }
-    ]
-  },
-  {
-    "id": "c2",
-    "title": "Live VJ Lab 即時影像演出工作營",
-    "year": 2025,
-    "meta": "Case",
-    "category": "case",
-    "thumb": "assets/images/projects/c2/thumb.webp",
-    "description": "BLND Academy × 透視音像 Perspectives「Live VJ Lab 即時影像演出工作營」，吳承儒擔任講師，以 Resolume Arena 與 TouchDesigner 帶領即時影像創作、視覺演出與系統整合。",
-    "alt": "Live VJ Lab",
-    "credit": {
-      "as": "contributor",
-      "role": "工作坊講師 Instructor"
-    },
-    "events": [
-      {
-        "type": "EducationEvent",
-        "name": "Live VJ Lab 即時影像演出工作營",
-        "startDate": "2025-07-30T09:30+08:00",
-        "endDate": "2025-08-03T16:30+08:00",
-        "location": "BLND Academy",
-        "address": "臺北市大安區忠孝東路四段250號4樓之1",
-        "organizer": "透視音像 Perspectives Audio-Visual Art × BLND Academy"
-      }
-    ]
-  },
-  {
-    "id": "c3",
-    "title": "離水山：再臨 Shuishan: Returnings",
-    "year": 2025,
-    "meta": "Case",
-    "category": "case",
-    "thumb": "assets/images/projects/c3/work_01.webp",
-    "description": "蔡昱廷《離水山：再臨 Shuishan: Returnings》，2025 臺灣美術雙年展「黑水」三頻道影像與聲音裝置，吳承儒（PB）擔任 AI Visual Programmer。",
-    "youtubeId": "EtbHRLqTuyA",
-    "credit": {
-      "as": "contributor",
-      "role": "AI Visual Programmer"
-    },
-    "creators": [
-      "蔡昱廷 Yu-Ting Tsai"
-    ],
-    "events": [
-      {
-        "type": "ExhibitionEvent",
-        "name": "2025 臺灣美術雙年展 — 黑水 Taiwan Art Biennial - Black Water",
-        "startDate": "2025",
-        "location": "國立臺灣美術館",
-        "address": "臺中市西區五權西路一段2號",
-        "organizer": "國立臺灣美術館"
-      }
-    ]
-  },
-  {
     "id": "p2",
     "title": "認夢 Dream Percept",
     "year": 2024,
@@ -373,29 +223,129 @@
     ]
   },
   {
-    "id": "e1",
-    "title": "聽說 Whisper",
-    "year": 2024,
-    "meta": "Exhibition",
-    "category": "exhibition",
-    "thumb": "assets/images/projects/e1/thumb.webp",
-    "description": "吳承儒（PB）聲音裝置《聽說 Whisper》，2024 關渡光藝術節 X 後花園實驗場《燒聲》。資訊來源只有來自水管內的聲音，卻無法確定其真實性與具體內容。",
-    "youtubeId": "3zMIU6YjPEk",
+    "id": "p3",
+    "title": "FUTURE VISION LAB 2023 《未來視覺派對》",
+    "year": 2023,
+    "meta": "Performance",
+    "category": "performance",
+    "thumb": "assets/images/projects/p3/thumb.webp",
+    "description": "FUTURE VISION LAB 2023《未來視覺派對》，C-LAB 戶外穹頂劇場（DOME）的音像演出，吳承儒（pen_bit）為參與藝術家並擔任技術執行。",
     "credit": {
-      "as": "creator",
-      "role": "藝術家 Artist"
+      "as": "contributor",
+      "role": "參與藝術家、技術執行 Artist / Technical Execution"
     },
     "events": [
       {
-        "type": "ExhibitionEvent",
-        "name": "2024 關渡光藝術節 X 後花園實驗場跨域展演《燒聲》",
-        "startDate": "2024-10-19",
-        "endDate": "2024-11-03",
-        "location": "國立臺北藝術大學 戰車草原",
-        "address": "臺北市北投區學園路1號",
-        "organizer": "關渡光藝術節"
+        "type": "Event",
+        "name": "FUTURE VISION LAB 2023《未來視覺派對》",
+        "startDate": "2023-12-01T19:30+08:00",
+        "endDate": "2023-12-02",
+        "location": "臺灣當代文化實驗場 C-LAB 戶外穹頂劇場（DOME）",
+        "address": "臺北市大安區建國南路一段177號",
+        "organizer": "臺灣當代文化實驗場 C-LAB"
       }
     ]
+  },
+  {
+    "id": "ev1",
+    "title": "PXP 2026 Artist Talk",
+    "year": 2026,
+    "meta": "Events",
+    "category": "events",
+    "thumb": "assets/images/projects/ev1/thumb.webp",
+    "description": "吳承儒（PB）於 PXP 2026 音像藝術節擔任藝術家短講講者與工作坊助教，以《創作過程中的思考：從觀察到呈現》為題，分享從日常觀察到作品呈現的創作脈絡。",
+    "credit": {
+      "as": "contributor",
+      "role": "藝術家短講講者、Workshop 助教 Speaker / Workshop TA"
+    },
+    "events": [
+      {
+        "type": "Event",
+        "name": "PXP 2026 — Perspectives × Public Visuals Audiovisual Arts Festival",
+        "startDate": "2026-08-22",
+        "endDate": "2026-08-23",
+        "location": "台北流行音樂中心 Live House D",
+        "address": "臺北市南港區市民大道八段99號",
+        "organizer": "Perspectives × Public Visuals"
+      }
+    ]
+  },
+  {
+    "id": "co4",
+    "title": "樓頂《自動販賣機》金獎首演",
+    "workName": "自動販賣機",
+    "year": 2026,
+    "meta": "Collaboration",
+    "category": "collaboration",
+    "thumb": "assets/images/projects/co4/thumb.webp",
+    "description": "樓頂小隊《自動販賣機》，第四屆桃園科技表演藝術獎金獎作品，2026 年 11 月於中原文創園區 14 倉首演。結合現場表演、即時動態捕捉、虛擬角色與手機互動，吳承儒（PB）擔任手機互動設計。",
+    "alt": "樓頂《自動販賣機》管理員在發光的自動販賣機旁",
+    "award": "第四屆桃園科技表演藝術獎 金獎",
+    "credit": {
+      "as": "contributor",
+      "role": "手機互動設計 Mobile Interaction Design",
+      "performer": false
+    },
+    "creators": [
+      "樓頂小隊"
+    ],
+    "events": [
+      {
+        "type": "Event",
+        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
+        "startDate": "2026-11-21T13:00+08:00",
+        "endDate": "2026-11-21T14:10+08:00",
+        "location": "中原文創園區 14 倉",
+        "address": "桃園市中壢區忠仁路33號",
+        "organizer": "桃園市政府文化局"
+      },
+      {
+        "type": "Event",
+        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
+        "startDate": "2026-11-21T16:00+08:00",
+        "endDate": "2026-11-21T17:10+08:00",
+        "location": "中原文創園區 14 倉",
+        "address": "桃園市中壢區忠仁路33號",
+        "organizer": "桃園市政府文化局"
+      },
+      {
+        "type": "Event",
+        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
+        "startDate": "2026-11-22T13:00+08:00",
+        "endDate": "2026-11-22T14:10+08:00",
+        "location": "中原文創園區 14 倉",
+        "address": "桃園市中壢區忠仁路33號",
+        "organizer": "桃園市政府文化局"
+      },
+      {
+        "type": "Event",
+        "name": "第四屆桃園科技表演藝術獎 金獎作品首演 樓頂《自動販賣機》",
+        "startDate": "2026-11-22T16:00+08:00",
+        "endDate": "2026-11-22T17:10+08:00",
+        "location": "中原文創園區 14 倉",
+        "address": "桃園市中壢區忠仁路33號",
+        "organizer": "桃園市政府文化局"
+      }
+    ],
+    "note": "場次、場地、地址、主辦、演出長度 70 分鐘來自 Accupass 活動頁；照片三批：11/6–7 C-Lab 試演場（MOU）、11/19 彩排場與 11/20 貴賓場（中原文創園區 14 倉，使用者確認）"
+  },
+  {
+    "id": "co3",
+    "title": "樓頂《自動販賣機》– 階段性呈現",
+    "year": 2026,
+    "badge": "比賽場",
+    "meta": "Collaboration",
+    "category": "collaboration",
+    "thumb": "assets/images/projects/co3/thumb.webp",
+    "description": "樓頂小隊《自動販賣機》2026/03/27 第四屆桃園科技表演藝術獎比賽場，結合即時影像生成、新媒體藝術與劇場表演，吳承儒擔任影像技術。本作品獲文化部 115 年度扶植青年藝術發展補助支持。",
+    "credit": {
+      "as": "contributor",
+      "role": "影像技術"
+    },
+    "creators": [
+      "樓頂小隊"
+    ],
+    "note": "2026/03/27 第四屆桃園科技表演藝術獎比賽場（使用者確認），未對外公開，所以沒有活動資料；2026/11 金獎首演另做一頁 co4"
   },
   {
     "id": "co1",
@@ -462,26 +412,76 @@
     ]
   },
   {
-    "id": "p3",
-    "title": "FUTURE VISION LAB 2023 《未來視覺派對》",
-    "year": 2023,
-    "meta": "Performance",
-    "category": "performance",
-    "thumb": "assets/images/projects/p3/thumb.webp",
-    "description": "FUTURE VISION LAB 2023《未來視覺派對》，C-LAB 戶外穹頂劇場（DOME）的音像演出，吳承儒（pen_bit）為參與藝術家並擔任技術執行。",
+    "id": "c1",
+    "title": "101 手錶發表會商演",
+    "year": 2026,
+    "meta": "Case",
+    "category": "case",
+    "thumb": "assets/images/projects/c1/thumb.webp",
+    "description": "101 手錶發表會商業演出紀錄（2026 年 6 月 10 日），吳承儒（pen_bit）擔任 VJ，與 DJ 達巴斯胡祕 Tapas Humi 合作演出。",
     "credit": {
       "as": "contributor",
-      "role": "參與藝術家、技術執行 Artist / Technical Execution"
+      "role": "VJ"
     },
     "events": [
       {
         "type": "Event",
-        "name": "FUTURE VISION LAB 2023《未來視覺派對》",
-        "startDate": "2023-12-01T19:30+08:00",
-        "endDate": "2023-12-02",
-        "location": "臺灣當代文化實驗場 C-LAB 戶外穹頂劇場（DOME）",
-        "address": "臺北市大安區建國南路一段177號",
-        "organizer": "臺灣當代文化實驗場 C-LAB"
+        "name": "101 手錶發表會",
+        "startDate": "2026-06-10",
+        "location": "台北101 4樓 The One",
+        "address": "臺北市信義區市府路45號"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "title": "Live VJ Lab 即時影像演出工作營",
+    "year": 2025,
+    "meta": "Case",
+    "category": "case",
+    "thumb": "assets/images/projects/c2/thumb.webp",
+    "description": "BLND Academy × 透視音像 Perspectives「Live VJ Lab 即時影像演出工作營」，吳承儒擔任講師，以 Resolume Arena 與 TouchDesigner 帶領即時影像創作、視覺演出與系統整合。",
+    "alt": "Live VJ Lab",
+    "credit": {
+      "as": "contributor",
+      "role": "工作坊講師 Instructor"
+    },
+    "events": [
+      {
+        "type": "EducationEvent",
+        "name": "Live VJ Lab 即時影像演出工作營",
+        "startDate": "2025-07-30T09:30+08:00",
+        "endDate": "2025-08-03T16:30+08:00",
+        "location": "BLND Academy",
+        "address": "臺北市大安區忠孝東路四段250號4樓之1",
+        "organizer": "透視音像 Perspectives Audio-Visual Art × BLND Academy"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "title": "離水山：再臨 Shuishan: Returnings",
+    "year": 2025,
+    "meta": "Case",
+    "category": "case",
+    "thumb": "assets/images/projects/c3/work_01.webp",
+    "description": "蔡昱廷《離水山：再臨 Shuishan: Returnings》，2025 臺灣美術雙年展「黑水」三頻道影像與聲音裝置，吳承儒（PB）擔任 AI Visual Programmer。",
+    "youtubeId": "EtbHRLqTuyA",
+    "credit": {
+      "as": "contributor",
+      "role": "AI Visual Programmer"
+    },
+    "creators": [
+      "蔡昱廷 Yu-Ting Tsai"
+    ],
+    "events": [
+      {
+        "type": "ExhibitionEvent",
+        "name": "2025 臺灣美術雙年展 — 黑水 Taiwan Art Biennial - Black Water",
+        "startDate": "2025",
+        "location": "國立臺灣美術館",
+        "address": "臺中市西區五權西路一段2號",
+        "organizer": "國立臺灣美術館"
       }
     ]
   }

@@ -31,7 +31,7 @@ PB.github.io/
 ├── sitemap.xml                    ← 網站地圖（⚠️ 由 build_site.mjs 產生，不要手改）
 ├── data/                          ← ★作品資料（產生腳本的資料來源，見「🛠 產生腳本」）
 │   ├── site.json                 ← 網站網址（換網域時只改這裡）
-│   └── projects.json             ← 作品資料表，陣列順序＝列表顯示順序
+│   └── projects.json             ← 作品資料表（列表順序由 build_site.mjs 自動排）
 ├── handouts/                      ← 講義區（獨立靜態頁，不經過 SPA，見下方「📚 講義區」）
 │   ├── index.html                ← 講義列表頁（手寫，新增講義要在這裡加一筆）
 │   ├── laser-pop/                ← 雷射 POP 講義（⚠️ 由 TD_Laser_POP 自動同步，不要在這裡直接改）
@@ -72,6 +72,7 @@ PB.github.io/
 │   └── cv/                       ← ⚠️ 自動產生的 CV PDF（WuChengRu_CV_EN.pdf／_ZH.pdf），不要手改，見「📄 CV PDF」
 └── scripts/                      ← 開發用工具（不入 build）
     ├── build_site.mjs            ← ★產生腳本：作品頁、作品卡片、sitemap（見「🛠 產生腳本」）
+    ├── check_site.mjs            ← 全站檢查：壞連結、缺 alt、og 圖、不能公開的檔案（建站後、commit 前跑）
     ├── make_og_images.py         ← 產生作品的社群分享預覽圖 og.jpg（1200×630）
     ├── build_cv_pdf.mjs          ← 從 index.html 的 Bio／CV 產生 CV PDF（Node＋Edge）
     ├── cv/                       ← CV PDF 的排版模板（cv-print.html）、雜訊底紋、作品集 QR code
@@ -234,10 +235,22 @@ node scripts/build_site.mjs
 | 產生的內容 | 位置 |
 |---|---|
 | 作品頁（每件作品一個） | `projects/{id}/index.html`（整個檔案；資料表裡刪掉的作品，對應的頁面也會刪掉） |
-| 作品列表卡片（`.work`，依年份加 `<!-- 2026 -->` 註解） | `index.html` 的 `<!-- BUILD:works-grid:start -->` … `end` 之間 |
+| 作品列表卡片（`.work`，依類別加 `<!-- exhibition -->` 註解） | `index.html` 的 `<!-- BUILD:works-grid:start -->` … `end` 之間 |
 | `sitemap.xml` | 整個檔案（首頁、講義、作品頁、CV PDF） |
 
 卡片是腳本寫成**靜態 HTML**，不是瀏覽器端用 JS 產生：AI 爬蟲多半不執行 JS，這樣它們才看得到作品清單。
+
+### 全站檢查 `scripts/check_site.mjs`
+
+建站之後、commit 之前跑一次（只讀不改）：
+
+```bash
+node scripts/check_site.mjs
+```
+
+- **✗ 錯誤（一定要修）**：站內連結或圖片找不到、作品頁缺 description／canonical／og:image、og.jpg 不存在、sitemap 網址沒有檔案、作品還沒產生頁面；`.toe`、`handouts/av-perform/notes.md`、`photos/`、`source/` 出現在要上傳的檔案裡
+- **△ 提醒**：圖片沒有 alt、影片超過 5MB、作品圖還是 JPG／PNG、`content/projects/` 有資料表裡沒有的檔案
+- 有錯誤時結束碼是 1
 
 腳本會先檢查資料，有問題就**不寫入任何檔案**並列出原因：缺必填欄位、id 格式不對（只能小寫英文、數字、連字號）、id 重複、縮圖檔不存在、沒有 `content/projects/{id}.html`、分類沒有對應的篩選按鈕。重複執行結果相同（沒變動就顯示「沒有變動」）。
 
@@ -272,7 +285,7 @@ node scripts/build_site.mjs
 }
 ```
 
-**陣列順序就是列表的顯示順序**（目前依年份由新到舊）。新作品插在想要的位置即可。
+**列表順序由 `build_site.mjs` 自動排**：先個人創作（exhibition → performance → events），再工作職位（collaboration → case）；同類別依年份新到舊，同類別同年份才照陣列先後（想調同年兩件的順序，就調它們在陣列裡的位置）。篩選按鈕也是這個順序。要改類別順序，改 `build_site.mjs` 的 `CATEGORY_ORDER`。
 
 ### 作品的結構化資料（JSON-LD，2026-11-11 階段 3）
 
@@ -465,7 +478,7 @@ YouTube／IG 貼文連結：
 
 1. 讀照片，分出直式／橫式，提出排版方式
 2. 檢查資料：**缺漏或不確定的（日期、場地、單位、人名、國外演出細節）一律先問，不可自己編寫或推測**
-3. 轉檔（`convert_project.py`）→ `data/projects.json` 加一筆（含簡介）→ 寫 `content/projects/{id}.html` → `python scripts/make_og_images.py` → `node scripts/build_site.mjs`
+3. 轉檔（`convert_project.py`）→ `data/projects.json` 加一筆（含簡介）→ 寫 `content/projects/{id}.html` → `python scripts/make_og_images.py` → `node scripts/build_site.mjs` → `node scripts/check_site.mjs`
 4. 本機截圖驗證（桌機 1280px、手機 390px）：列表有新卡片、作品頁沒破版、直式照片有併排縮小（截圖方法見「本機截圖驗證」）
 5. 把截圖和文字給使用者確認，確認後才 commit；**使用者明確說可以才 push**
 
@@ -495,7 +508,7 @@ python scripts/convert_project.py --id px --source "source/{專案名}" \
 
 ### Step 2：在 `data/projects.json` 加一筆
 
-欄位見「🛠 產生腳本」。放在陣列裡想要顯示的位置（列表依陣列順序排列）：
+欄位見「🛠 產生腳本」。放在陣列任何位置都可以（列表會自動依類別、年份排序）：
 
 ```json
 {
@@ -528,6 +541,7 @@ python scripts/make_og_images.py
 
 ```bash
 node scripts/build_site.mjs
+node scripts/check_site.mjs   # 全站檢查，有 ✗ 就修
 ```
 
 作品頁 `projects/{id}/`、列表卡片、sitemap 會一起產生。腳本報錯時照訊息修正後重跑。**`projects/` 底下的檔案不要手改**，下次跑腳本會被覆蓋。
@@ -655,6 +669,11 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 ---
 
 ## 📅 開發歷程紀錄
+
+### 2026-11-29（作品列表依類別排序、全站檢查腳本）
+
+1. **作品列表改依類別排序**：先個人創作（展覽 → 表演 → 講座），再工作職位（協作 → Case），同類別依年份新到舊。排序寫在 `build_site.mjs`（`CATEGORY_ORDER`），新作品不用再找位置插；`projects.json` 也照同順序重排，篩選按鈕順序跟著改。原因：之前依年份排，第一張卡片是協作作品（co4），會沖淡個人藝術家的定位（使用者決定）。
+2. **新增 `scripts/check_site.mjs`**：全站檢查壞連結、alt、og 圖、sitemap，以及不能公開的檔案（`.toe`、av-perform 備忘稿／照片、`source/`）。第一次跑：21 頁 0 錯誤 0 提醒。
 
 ### 2026-11-29（《自動販賣機》金獎首演新頁）
 
