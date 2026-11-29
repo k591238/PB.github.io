@@ -1451,6 +1451,35 @@ button {
   font-weight: 700;
 }
 
+/* ── 作品頁文字與圖片 class（2026-11-29 由 inline style 整理而來）──
+   前面加 #project-detail-content，優先順序才會跟原本的 inline style 一樣（蓋過 .credits-section p 等規則）。
+   間距（margin）各頁不同，仍寫在 inline，例如 class="info-label" style="margin-top: 30px;" */
+
+/* 標題區 */
+#project-detail-content .info-sub { font-size: 0.85rem; color: var(--text); margin-bottom: 10px; }  /* 副標：活動名稱等 */
+#project-detail-content .info-label { font-size: 0.75rem; color: var(--muted); }                   /* 灰色小字標籤 */
+#project-detail-content .info-line { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; } /* Date／Venue 這類資訊行 */
+#project-detail-content .session-title { font-size: 0.85rem; color: var(--text); }                 /* 照片分段的場次標題 */
+
+/* 內文 */
+#project-detail-content .prose { font-size: 1rem; line-height: 1.8; color: #ddd; }       /* 作品介紹段落區塊 */
+#project-detail-content .section-title { font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 20px; }
+#project-detail-content .sub-title { font-size: 1.2rem; letter-spacing: 0.05em; }
+#project-detail-content .col-title {                                                     /* 兩欄排版的小標（ABOUT／CAST & CREW） */
+  font-size: 0.95rem; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 15px; font-family: var(--font-heading);
+}
+#project-detail-content .col-text { line-height: 1.8; color: #ccc; }
+#project-detail-content .crew-list { list-style: none; padding: 0; line-height: 1.8; color: #ccc; font-size: 0.9rem; }
+#project-detail-content .photo-credit { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }  /* 照片下方的攝影 credit */
+
+/* 圖片：寬度 100%，裁成固定比例 */
+#project-detail-content .gallery > img { width: 100%; }
+#project-detail-content .crop-3-2 { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+#project-detail-content .crop-16-9 { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+#project-detail-content .crop-16-10 { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+#project-detail-content .crop-3-4 { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+#project-detail-content .img-rounded { width: 100%; display: block; border-radius: 3px; }
+
 @media (max-width: 600px) {
 
   .gallery,

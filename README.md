@@ -338,17 +338,17 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
 ```html
 <!-- 2 欄，裁切成 3:2 -->
 <div class="gallery">
-  <img src="..." alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
-  <img src="..." alt="..." loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
+  <img src="..." alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
+  <img src="..." alt="..." loading="lazy" class="crop-3-2">
 </div>
 
 <!-- 3 欄 -->
 <div class="gallery cols-3"> ... </div>
 
-<!-- 直式照片：不要用 aspect-ratio:3/2 硬裁，只留 width:100%，並用 narrow 併排縮小 -->
+<!-- 直式照片：不要用 crop-3-2 硬裁，不加 class（.gallery 裡的圖片自動 100% 寬），並用 narrow 併排縮小 -->
 <div class="gallery narrow">
-  <img src="..." alt="..." loading="lazy" style="width: 100%;">
-  <img src="..." alt="..." loading="lazy" style="width: 100%;">
+  <img src="..." alt="..." loading="lazy">
+  <img src="..." alt="..." loading="lazy">
 </div>
 
 <!-- 直式/橫式混排 + 區塊結尾要多留白：下方留白不同時另外寫 margin-bottom -->
@@ -358,8 +358,28 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
 **手機版自動收欄**：`≤600px` 時 `.gallery`（含 `cols-3`）自動變單欄，不用另外處理。
 
 **還留著 inline grid 的 3 處**（刻意不改，用的是 class 沒有的特殊欄數）：co3 兩處 `repeat(auto-fit, …)`、p2 的 Instagram 嵌入區 `repeat(4, 1fr)`。`style.css` 裡用屬性選擇器加 `!important` 的兩段 media query 就是給這 3 處用的（`≤799px` 時 IG 嵌入區改單欄、最寬 420px，因為 IG 嵌入最小寬度 326px）。新格線請一律用 class。
+### 作品頁文字與圖片 class（2026-11-29 起）
+
+「長相」寫成 class，**各頁不同的間距（margin）才寫 inline**，例如 `<p class="info-heading info-label" style="margin-top: 30px;">`。定義在 `style.css`，前面都加了 `#project-detail-content`（優先順序跟 inline 一樣，才蓋得過 `.credits-section p` 這類規則）。
+
+| Class | 用在 | 效果 |
+|-------|------|------|
+| `info-sub` | 標題區副標（活動名稱） | 0.85rem、白字、下方 10px |
+| `info-label` | 灰色小字標籤（年份、Date:、分類） | 0.75rem、灰字（間距自己寫） |
+| `info-line` | Date／Venue 資訊行 | 0.95rem、白字、下方 4px（最後一行改 `style="margin-bottom: 12px;"`） |
+| `session-title` | 照片分段的場次標題（例：co4「11/20 貴賓場」） | 0.85rem、白字 |
+| `prose` | 作品介紹的段落區塊（放在 `project-info p-content` 上） | 1rem、行高 1.8、#ddd |
+| `section-title` | 介紹區的大標（h2） | 1.5rem、字距 0.05em、下方 20px |
+| `sub-title` | 區塊標題（Performance Documentation 等） | 1.2rem、字距 0.05em |
+| `col-title` / `col-text` / `crew-list` | 兩欄排版的 ABOUT／CAST & CREW（co3、co4） | 綠色小標／#ccc 內文／演職人員清單 |
+| `photo-credit` | 照片下方的攝影 credit | 0.8rem、灰字、行高 1.6 |
+| `crop-3-2` / `crop-16-9` / `crop-16-10` / `crop-3-4` | 圖片 | 寬 100%、裁成該比例（置中裁切；要偏移另寫 `style="object-position: center 80%;"`） |
+| `img-rounded` | 不在格線裡的單張圖 | 寬 100%、圓角 3px |
+
+`.gallery` 裡的圖片自動 100% 寬，不用再寫 `style="width: 100%;"`；`.credits-section` 裡的 `<p>` 本來就有下方 15px，不用再寫。
+
 **慣例**：
-- 橫式紀錄照常用 `aspect-ratio: 3/2; object-fit: cover`（裁切置中）
+- 橫式紀錄照常用 `class="crop-3-2"`（裁切置中；另有 `crop-16-9`、`crop-16-10`、`crop-3-4`，見「作品頁文字與圖片 class」）
 - 直式照片**不要單獨放成一張撐滿寬度的大圖**；併排縮小（2 欄、`max-width` 收窄到 900px 左右），或跟其他照片混排
 - `alt` 文字要具體描述畫面內容（人物動作、投影畫面內容等），不要用「Detail」這種通用字（2026-08 已把全站舊的通用 alt 文字清掉，新增圖片比照辦理）
 
@@ -389,18 +409,18 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
     <h1 class="detail-title">作品名稱 Work Title</h1>
   </div>
   <div class="project-info" style="margin-bottom: 60px;">
-    <p class="info-heading" style="font-size: 0.85rem; color: var(--text); margin-bottom: 10px;">副標 / 系列名</p>
-    <p class="info-heading" style="font-size: 0.75rem; color: var(--muted); margin-top: 30px; margin-bottom: 8px;">Performance / Collaboration:</p>
-    <p style="font-size: 0.95rem; color: var(--text); margin-bottom: 4px;">Date: YYYY/MM/DD</p>
-    <p style="font-size: 0.95rem; color: var(--text); margin-bottom: 12px;">Venue: 場地名稱</p>
+    <p class="info-heading info-sub">副標 / 系列名</p>
+    <p class="info-heading info-label" style="margin-top: 30px; margin-bottom: 8px;">Performance / Collaboration:</p>
+    <p class="info-line">Date: YYYY/MM/DD</p>
+    <p class="info-line" style="margin-bottom: 12px;">Venue: 場地名稱</p>
   </div>
 
   <!-- ── 2. Banner 大圖 ── -->
   <img src="assets/images/projects/{id}/banner.webp" alt="作品名稱" loading="lazy" class="detail-banner">
 
   <!-- ── 3. 介紹文字（可選）── -->
-  <div class="project-info p-content" style="margin-top: 80px; margin-bottom: 60px; font-size: 1rem; line-height: 1.8; color: #ddd;">
-    <h2 style="font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 20px;">作品簡介</h2>
+  <div class="project-info p-content prose" style="margin-top: 80px; margin-bottom: 60px;">
+    <h2 class="section-title">作品簡介</h2>
     <p>介紹文字...</p>
   </div>
 
@@ -415,22 +435,22 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
 
   <!-- ── 5. 圖片格線（.gallery class，見「圖片格線」章節）── -->
   <div class="project-info p-content" style="margin-top: 40px; margin-bottom: 20px;">
-    <h2 style="font-size: 1.2rem; letter-spacing: 0.05em;"><strong>Performance Documentation</strong></h2>
+    <h2 class="sub-title"><strong>Performance Documentation</strong></h2>
   </div>
   <div class="gallery">
-    <img src="assets/images/projects/{id}/work_01.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
-    <img src="assets/images/projects/{id}/work_02.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
+    <img src="assets/images/projects/{id}/work_01.webp" alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
+    <img src="assets/images/projects/{id}/work_02.webp" alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
   </div>
   <div class="gallery cols-3" style="margin-bottom: 80px;">
-    <img src="assets/images/projects/{id}/work_03.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
-    <img src="assets/images/projects/{id}/work_04.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
-    <img src="assets/images/projects/{id}/work_05.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
+    <img src="assets/images/projects/{id}/work_03.webp" alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
+    <img src="assets/images/projects/{id}/work_04.webp" alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
+    <img src="assets/images/projects/{id}/work_05.webp" alt="具體描述這張照片的內容" loading="lazy" class="crop-3-2">
   </div>
 
   <!-- ── 6. Credits ── -->
   <div class="project-info p-content credits-section" style="margin-top: 80px; margin-bottom: 100px;">
     <h2 style="margin-bottom: 20px;">Credits:</h2>
-    <p style="margin-bottom: 15px;">角色 Role ｜ 姓名 Name <a href="https://instagram.com/xxx" class="link text-link" target="_blank">@xxx</a></p>
+    <p>角色 Role ｜ 姓名 Name <a href="https://instagram.com/xxx" class="link text-link" target="_blank">@xxx</a></p>
   </div>
 
   <!-- ── 7. Footer ── -->
@@ -572,9 +592,9 @@ node scripts/check_site.mjs   # 全站檢查，有 ✗ 就修
 
 ```html
 <!-- 直式照片（3:4） -->
-<img src="..." loading="lazy" style="aspect-ratio: 3/4;">
+<img src="..." loading="lazy" class="crop-3-4">
 <!-- 橫式 16:9 -->
-<img src="..." loading="lazy" style="aspect-ratio: 16/9;">
+<img src="..." loading="lazy" class="crop-16-9">
 <!-- 電影比例 21:9 -->
 <img src="..." loading="lazy" style="aspect-ratio: 21/9;">
 ```
@@ -670,6 +690,11 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 ---
 
 ## 📅 開發歷程紀錄
+
+### 2026-11-29（作品頁 inline style 整理成 class）
+
+1. 17 個作品頁的 inline style 從 605 個減到 284 個：字級、顏色、裁切比例收成 class（見「作品頁文字與圖片 class」），各頁不同的間距留在 inline（做成 `mt-80` 這類工具 class 反而難維護）。`.gallery` 裡圖片的 `width: 100%`、`.credits-section` 裡 `<p>` 的 `margin-bottom: 15px` 本來就跟 CSS 重複，直接刪掉。
+2. 驗證：轉換只在宣告完全相符時才換（剩下的宣告原樣留在 inline），新 class 加 `#project-detail-content` 讓優先順序等同 inline。17 頁 × 1280／390 寬量位置、尺寸、字型、顏色：第一輪有 5 頁差異，重量後確認是影片還沒載入／淡入動畫的量測雜訊，改前改後各重量一次 0 差異。
 
 ### 2026-11-29（作品列表依類別排序、全站檢查腳本）
 
