@@ -129,7 +129,8 @@ for (const p of projects) {
   const work = {
     '@type': 'CreativeWork',
     '@id': workId,
-    name: p.title,
+    // 卡片標題可能含活動名稱（例如 p1、p6），作品本身的名稱另外寫在 workName
+    name: p.workName || p.title,
     url,
     image: ogImage(p),
     description: p.description,

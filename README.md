@@ -245,7 +245,8 @@ node scripts/build_site.mjs
 ```json
 {
   "id": "p4",                                        // 必填，對應 content/projects/{id}.html、圖片資料夾名、網址 projects/{id}/
-  "title": "光之曲幕 X DJ Friday Night《聲．光．域》",  // 必填，卡片標題
+  "title": "光之曲幕 X DJ Friday Night《聲．光．域》",  // 必填，卡片標題（也是網頁標題、搜尋結果標題）
+  "workName": "視感認知 Visual Cognition",           // 選填，標題含活動名稱時，作品本身的名稱（JSON-LD 的作品名用這個，沒填用 title）
   "year": 2026,                                      // 必填，數字
   "meta": "Performance",                             // 必填，卡片上顯示的分類文字
   "category": "performance",                         // 必填，篩選用，要跟篩選按鈕的 data-filter 一致
