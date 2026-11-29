@@ -1411,7 +1411,55 @@ button {
   aspect-ratio: 3/4;
 }
 
-/* 作品頁格線多為 inline style，窄螢幕要用 !important 才蓋得過 */
+/* ── 作品頁照片格線（2026-11-29 起取代 inline style）──
+   基本：2 欄、間距 15px、置中、最寬 1400px
+   cols-1／cols-3：單欄／3 欄；narrow：最寬 900px（直式照片併排）
+   tight：間距 5px、緊貼上一列；align-start：直橫混排時不拉伸
+   下方留白不同時，另外寫 style="margin-bottom: 80px;" */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 15px auto;
+  max-width: 1400px;
+}
+
+.gallery.cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.gallery.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.gallery.narrow {
+  max-width: 900px;
+}
+
+.gallery.tight {
+  gap: 5px;
+  margin: 5px 0 0;
+  max-width: none;
+}
+
+.gallery.align-start {
+  align-items: start;
+}
+
+/* 作品頁的小標、說明標籤（原本用 <h3>，2026-11-29 改成 <p>，維持原本的粗體） */
+.info-heading {
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+
+  .gallery,
+  .gallery.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 少數特殊格線（IG 嵌入、自動欄數）仍是 inline style，窄螢幕要用 !important 才蓋得過 */
 @media (max-width: 799px) {
   /* Instagram 嵌入最小寬度 326px，4 欄在平板會被擠壞 */
   #project-detail-content div[style*="repeat(4, 1fr)"] {
@@ -1433,7 +1481,7 @@ button {
   margin-bottom: var(--space-lg);
 }
 
-.credits-section h3 {
+.credits-section h2 {
   font-family: var(--font-heading);
   font-size: var(--text-base);
   font-weight: 600;

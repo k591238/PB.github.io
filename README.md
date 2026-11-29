@@ -307,40 +307,41 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
 --font-heading: ...    /* 標題字型 */
 ```
 
-### 圖片格線：inline `display: grid`（實際使用中的寫法，非 class 系統）
+### 圖片格線：`.gallery` class（2026-11-29 起）
 
-> ⚠️ **文件歷史註記**：這份文件曾在 2026-07 描述一套 `.proj-gallery` class 系統（`cols-2`/`cols-3`/`natural`/`compact` 等），但那套 class **從未真正寫進 `style.css`**，`index.html` 裡也沒有任何 template 用過它 —— 純屬文件跟實際程式碼對不上。2026-10 盤點後移除了那段描述，改記錄全部 13+ 個 template 實際上在用的寫法。若之後真的想做成可複用的 class（順便補上目前缺的手機版自動收欄），再另外動工，記得同步更新這裡。
+作品頁的圖片格線用 `style.css` 裡的 `.gallery` 系列 class（以前是 80 多處 inline `display:grid`，2026-11-29 全部換掉，畫面完全不變）：
 
-所有 template 的圖片格線都是**直接在 `<div>` 上寫 inline `display:grid`**，沒有共用 class。範例：
+| Class | 效果 |
+|-------|------|
+| `gallery` | 2 欄、`gap: 15px`、`margin: 15px auto`、最寬 1400px（基本款） |
+| `gallery cols-1` / `gallery cols-3` | 改成 1 欄 / 3 欄 |
+| `gallery narrow` | 最寬 900px（直式照片併排縮小用） |
+| `gallery tight` | `gap: 5px`、上方 5px、不限寬（緊密拼貼） |
+| `gallery align-start` | 直式／橫式混排時不拉伸矮的那張 |
 
 ```html
 <!-- 2 欄，裁切成 3:2 -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px auto; max-width: 1400px;">
+<div class="gallery">
   <img src="..." alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
   <img src="..." alt="..." loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
 </div>
 
-<!-- 3 欄，寫法相同，grid-template-columns 改 1fr 1fr 1fr -->
+<!-- 3 欄 -->
+<div class="gallery cols-3"> ... </div>
 
-<!-- 直式照片：不要用 aspect-ratio:3/2 硬裁，拿掉 aspect-ratio/object-fit，只留 width:100%，
-     並把 max-width 縮到 900px 左右做「併排縮小」，避免直式照片單獨撐成一張大圖 -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px auto; max-width: 900px;">
+<!-- 直式照片：不要用 aspect-ratio:3/2 硬裁，只留 width:100%，並用 narrow 併排縮小 -->
+<div class="gallery narrow">
   <img src="..." alt="..." loading="lazy" style="width: 100%;">
   <img src="..." alt="..." loading="lazy" style="width: 100%;">
 </div>
 
-<!-- 直式/橫式混排在同一列時，加 align-items: start，避免矮的那張被拉伸 -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px auto; max-width: 1400px; align-items: start;">
-  ...
-</div>
+<!-- 直式/橫式混排 + 區塊結尾要多留白：下方留白不同時另外寫 margin-bottom -->
+<div class="gallery align-start" style="margin-bottom: 80px;"> ... </div>
 ```
 
-**手機版自動收欄（2026-11 新增）**：`style.css` 在 `.detail-grid-2.portrait` 規則後面有兩段 media query，用屬性選擇器抓 `#project-detail-content` 裡所有寫了 `grid-template-columns` 的 inline 格線：
-- `≤600px`：全部改成單欄
-- `≤799px`：`repeat(4, 1fr)` 的 Instagram 嵌入區改成單欄、最寬 420px（IG 嵌入最小寬度 326px，4 欄在平板會被擠壞）
+**手機版自動收欄**：`≤600px` 時 `.gallery`（含 `cols-3`）自動變單欄，不用另外處理。
 
-因為 inline style 優先權比 CSS 檔高，這裡必須用 `!important`。新格線照現有 inline 寫法就會自動套用，不用另外處理；如果之後真的改成共用 class，這兩段要一起改。
-
+**還留著 inline grid 的 3 處**（刻意不改，用的是 class 沒有的特殊欄數）：co3 兩處 `repeat(auto-fit, …)`、p2 的 Instagram 嵌入區 `repeat(4, 1fr)`。`style.css` 裡用屬性選擇器加 `!important` 的兩段 media query 就是給這 3 處用的（`≤799px` 時 IG 嵌入區改單欄、最寬 420px，因為 IG 嵌入最小寬度 326px）。新格線請一律用 class。
 **慣例**：
 - 橫式紀錄照常用 `aspect-ratio: 3/2; object-fit: cover`（裁切置中）
 - 直式照片**不要單獨放成一張撐滿寬度的大圖**；併排縮小（2 欄、`max-width` 收窄到 900px 左右），或跟其他照片混排
@@ -372,8 +373,8 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
     <h1 class="detail-title">作品名稱 Work Title</h1>
   </div>
   <div class="project-info" style="margin-bottom: 60px;">
-    <h3 style="font-size: 0.85rem; color: var(--text); margin-bottom: 10px;">副標 / 系列名</h3>
-    <h3 style="font-size: 0.75rem; color: var(--muted); margin-top: 30px; margin-bottom: 8px;">Performance / Collaboration:</h3>
+    <p class="info-heading" style="font-size: 0.85rem; color: var(--text); margin-bottom: 10px;">副標 / 系列名</p>
+    <p class="info-heading" style="font-size: 0.75rem; color: var(--muted); margin-top: 30px; margin-bottom: 8px;">Performance / Collaboration:</p>
     <p style="font-size: 0.95rem; color: var(--text); margin-bottom: 4px;">Date: YYYY/MM/DD</p>
     <p style="font-size: 0.95rem; color: var(--text); margin-bottom: 12px;">Venue: 場地名稱</p>
   </div>
@@ -396,15 +397,15 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
     </iframe>
   </div>
 
-  <!-- ── 5. 圖片格線（inline display:grid，見「圖片格線」章節）── -->
+  <!-- ── 5. 圖片格線（.gallery class，見「圖片格線」章節）── -->
   <div class="project-info p-content" style="margin-top: 40px; margin-bottom: 20px;">
-    <h3 style="font-size: 1.2rem; letter-spacing: 0.05em;"><strong>Performance Documentation</strong></h3>
+    <h2 style="font-size: 1.2rem; letter-spacing: 0.05em;"><strong>Performance Documentation</strong></h2>
   </div>
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px auto; max-width: 1400px;">
+  <div class="gallery">
     <img src="assets/images/projects/{id}/work_01.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
     <img src="assets/images/projects/{id}/work_02.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
   </div>
-  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin: 15px auto 80px; max-width: 1400px;">
+  <div class="gallery cols-3" style="margin-bottom: 80px;">
     <img src="assets/images/projects/{id}/work_03.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
     <img src="assets/images/projects/{id}/work_04.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
     <img src="assets/images/projects/{id}/work_05.webp" alt="具體描述這張照片的內容" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover;">
@@ -412,7 +413,7 @@ python scripts/make_og_images.py p4       # 重新產生指定作品
 
   <!-- ── 6. Credits ── -->
   <div class="project-info p-content credits-section" style="margin-top: 80px; margin-bottom: 100px;">
-    <h3 style="margin-bottom: 20px;">Credits:</h3>
+    <h2 style="margin-bottom: 20px;">Credits:</h2>
     <p style="margin-bottom: 15px;">角色 Role ｜ 姓名 Name <a href="https://instagram.com/xxx" class="link text-link" target="_blank">@xxx</a></p>
   </div>
 
@@ -610,7 +611,6 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 |------|------|
 | 影片瘦身（大致完成） | 已完成：c1 六支（79→21 MB）、p2 `ig02.mp4`（52→3.1 MB）、e3 三支（27→7.4 MB）、全站影片改成捲到畫面才播放（見「作品頁影片」）。**p3 三支（約 7 MB）刻意不壓**：只省 2.6 MB，新檔反而讓 git 歷史再多 4.6 MB，划不來。舊的大檔仍在 git 歷史裡（見下一項），之後新增影片務必先壓縮再 commit |
 | git 歷史殘留大檔 | 換掉的舊影片仍在歷史裡，約 160 MB（p2 舊 `ig02.mp4` 52 MB、c1 舊檔約 77 MB、e3 舊檔約 27 MB）。只影響 repo 大小與 clone 時間，**不影響訪客**（網站只提供最新版檔案）。**⛔ 這一項只是紀錄，AI Agent 不可自行執行**（見「禁止輕易更動的項目」）。使用者決定：維持現狀；遇到大改版（如「作品獨立網址」）或 repo 接近 1 GB 時，**只提醒使用者有這件事**，由使用者決定要不要處理 |
-| 照片格線共用 class | 80 多處 inline `display:grid` 改成 `gallery-2`／`gallery-3`／`gallery-portrait` 之類的 class，手機收欄的 `!important` 屬性選擇器可一併改乾淨 |
 | 作品獨立網址 | `#project/p4` 的 `#` 會被 Google 和社群平台忽略：分享單一作品時預覽卡片永遠是首頁，個別作品也幾乎搜不到。根本解法是每個作品做成獨立靜態頁（如 `projects/p4/`），屬大改版，分三階段。**階段 1（產生腳本）、階段 2（作品獨立網頁 `projects/{id}/`）、階段 3（作品 JSON-LD）2026-11-11 都已完成**。作品頁已上線，使用者分兩天到 Search Console 對 16 個作品頁要求建立索引。階段 3：每件作品的 JSON-LD（日期、場地等資料整理成表格請使用者逐筆確認）。使用者已同意以上方向，作品簡介由 Agent 從作品頁擷取草稿、使用者修改 |
 | 網址／網域（跟大改版一起決定） | Google 搜尋結果的網站名稱顯示成「GitHub Pages documentation」、網站圖示是預設的地球：Google 只支援網域層級的網站名稱和網站圖示（favicon），子資料夾（`/PB.github.io/`）無法自訂，網站內容怎麼改都修不了。解法二選一：①買自訂網域（最佳，使用者想等網站完整後再買）②repo 改名為 `k591238.github.io` 變成 user site（免費，也順便解決 robots.txt 問題）。兩者都要處理舊網址轉址、CV PDF 與講義 QR code 重新產生。**2026-11-11 決定：預計 2027 上半年買自訂網域時一併處理**，不先做 ② 或「在 `k591238.github.io` 放臨時入口頁」的過渡方案。買網域時要做：GitHub Pages 設定自訂網域、改 `data/site.json` 的 `baseUrl` 後重跑 `build_site.mjs`、改 `index.html` `<head>` 的 canonical／og／JSON-LD 網址、重新產生 CV PDF 與講義 QR code、Search Console 新增網域資源並提交 sitemap |
 
@@ -618,7 +618,6 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 | 作業 | 說明 |
 |------|------|
-| 語義化 `<h3>` | 部分 template 用 `<h3>` 當標籤文字（如 `Date:`），可改 `<p class="detail-info-label">` |
 | `musicWidgets` 重構 | 目前掛在 `window` 全域，可改 module-level 變數 |
 
 ---
@@ -654,6 +653,11 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
+### 2026-11-29（照片格線改 class、標題層級整理）
+
+1. **照片格線**：16 個作品頁 83 處 inline `display:grid` 中的 80 處改成 `.gallery` 系列 class（見「圖片格線」章節），剩 3 處特殊欄數維持 inline。
+2. **標題層級**：作品頁原本大量用 `<h3>` 當粗體標籤。區塊標題（Performance Documentation、Credits、ABOUT THE PROJECT、CAST & CREW 等）改成 `<h2>`，其餘小標、說明標籤改成 `<p class="info-heading">`（維持粗體）；c3 第二個 `<h1>`（Video Documentation）改 `<h2>`，每頁只剩一個 `<h1>`。`.credits-section h3` 樣式跟著改成 `h2`。
+3. 驗證：16 頁在 1280／390 寬度量測內容區每個文字塊與圖片的位置、尺寸、字級、字重、顏色，修改前後 32 個頁次全部一致。
 ### 2026-11-23（首頁滿版、放大不破版）
 
 1. **首頁底部留白**：桌機版 `#view-home` 原本是 `height: calc(100dvh - 60px)`（2026-03-11 起），但頁首是 `position: fixed` 不佔高度，所以畫面底部一直空出 60px。改成 `min-height: 100dvh`，上方用 padding 讓出頁首空間，粒子背景鋪滿整個畫面。內容跟著往下移 60px（使用者決定）。
