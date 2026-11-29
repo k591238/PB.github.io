@@ -694,6 +694,13 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
+### 2026-11-29（SoundCloud 延後載入）
+
+1. `index.html` 拿掉一開始就載入的 `w.soundcloud.com/player/api.js`，改由 `main.js` 在第一次進到 Music 區時才載入（`window.loadMusicPlayer()`，`navigateTo('music')` 和直接打開 `#music` 都會觸發），載完才接上 7 首曲子的播放按鈕。首頁、作品頁不再抓 SoundCloud。
+2. 順便修掉：作品頁也會跑 `main.js`，但沒有 SoundCloud 腳本，舊程式每 0.1 秒檢查一次、永遠不停。
+3. 驗證（headless Edge）：首頁不載入；首頁點進 Music、直接開 `#music` 都是 7 個 widget；作品頁不載入也不空轉。
+4. 攝影 credit 位置（co3 頁尾、co4 各場次下方）使用者決定先不統一。
+
 ### 2026-11-29（首頁語言標記）
 
 1. 首頁 `<html lang>` 從 `en` 改 `zh-Hant`（避免台灣中文 Chrome 跳出「翻譯英文網頁」提示、跟標題和 `og:locale zh_TW` 一致）。純英文區塊另標 `lang="en"`：選單（頁首、手機選單，會複製到作品頁）、首頁大字、作品篩選按鈕、Music、About 左欄／名字／角色／Bio・CV 分頁按鈕／英文 Bio／英文 CV、手機版社群連結；Music 的「繫」標 `zh-Hant`。

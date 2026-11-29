@@ -66,6 +66,7 @@ function navigateTo(id, pushState = true) {
     });
 
     if (target) target.classList.add('active');
+    if (id === 'music' && window.loadMusicPlayer) window.loadMusicPlayer();
 
     if (id === 'home') {
       target.classList.remove('entered');
@@ -304,12 +305,9 @@ document.querySelectorAll('.reveal').forEach(el => scrollObserver.observe(el));
    MUSIC PLAYER CONTROLLER (SoundCloud API)
    ──────────────────────────────────────── */
 (function initMusicPlayer() {
-  // Wait for SC to be defined (loaded via script tag in index.html)
+  // SoundCloud 的 api.js 延後載入：第一次進到 Music 區才抓（load()），載完才執行 setup()
   function setup() {
-    if (typeof SC === 'undefined') {
-      setTimeout(setup, 100);
-      return;
-    }
+    if (typeof SC === 'undefined') return;
 
     // Driven by whatever .music-card elements exist in the DOM — add a new
     // card (id="music-card-{key}" containing an iframe id="sc-iframe-{key}")
@@ -396,12 +394,20 @@ document.querySelectorAll('.reveal').forEach(el => scrollObserver.observe(el));
     });
   }
 
-  // Run setup when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setup);
-  } else {
-    setup();
+  let started = false;
+  function load() {
+    if (started) return;
+    started = true;
+    if (!document.querySelector('.music-card[id^="music-card-"]')) return; // 作品頁沒有 Music 區
+    const s = document.createElement('script');
+    s.src = 'https://w.soundcloud.com/player/api.js';
+    s.onload = setup;
+    document.head.appendChild(s);
   }
+  window.loadMusicPlayer = load; // navigateTo('music') 會呼叫
+
+  // 直接用 #music 網址打開時，這裡執行前 Music 區就已經顯示了
+  if (document.getElementById('view-music')?.classList.contains('active')) load();
 })();
 
 /* ────────────────────────────────────────
