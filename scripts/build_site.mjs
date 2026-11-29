@@ -136,6 +136,7 @@ for (const p of projects) {
     description: p.description,
     dateCreated: String(p.year),
     genre: p.meta,
+    ...(p.award ? { award: p.award } : {}),
     ...(asCreator ? { creator: [me, ...others] } : { contributor: me, ...(others.length ? { creator: others } : {}) }),
     isPartOf: { '@type': 'WebSite', name: '吳承儒 Wu Cheng-Ru（PB）', url: BASE },
   };
@@ -238,7 +239,7 @@ for (const p of projects) {
           </div>
           <div class="work-info">
             <div class="work-title">${esc(p.title)}</div>
-            <div class="work-meta">${p.year} &nbsp;·&nbsp; ${esc(p.meta)}</div>
+            <div class="work-meta">${p.year} &nbsp;·&nbsp; ${p.badge ? esc(p.badge) + ' &nbsp;·&nbsp; ' : ''}${esc(p.meta)}</div>
           </div>
         </a>
 `;

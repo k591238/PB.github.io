@@ -61,6 +61,7 @@ PB.github.io/
 │   │   │   ├── co1/              ← 翼手龍摩天劇院（work_*.webp）
 │   │   │   ├── co2/              ← VIVIDO: re-Action（work_*.webp）
 │   │   │   ├── co3/              ← 樓頂《自動販賣機》（work_*.webp, thumb.webp）
+│   │   │   ├── co4/              ← 樓頂《自動販賣機》首演（work_*.webp, thumb.webp）
 │   │   │   └── ev1/              ← PXP 2026 藝術家短講暨工作坊助教（work_*.webp, banner.webp, thumb.webp）
 │   │   └── about/                ← 關於頁照片
 │   ├── videos/
@@ -249,6 +250,8 @@ node scripts/build_site.mjs
   "workName": "視感認知 Visual Cognition",           // 選填，標題含活動名稱時，作品本身的名稱（JSON-LD 的作品名用這個，沒填用 title）
   "year": 2026,                                      // 必填，數字
   "meta": "Performance",                             // 必填，卡片上顯示的分類文字
+  "badge": "金獎",                                   // 選填，卡片上年份和分類中間的短標籤（例如 金獎、比賽場）
+  "award": "第四屆桃園科技表演藝術獎 金獎",           // 選填，作品得獎紀錄（寫進 JSON-LD 的 award）
   "category": "performance",                         // 必填，篩選用，要跟篩選按鈕的 data-filter 一致
   "thumb": "assets/images/projects/p4/thumb.webp",  // 必填，列表縮圖
   "description": "…",                                // 必填，作品頁簡介（Google 搜尋結果、分享預覽的說明文字），約 70～110 字
@@ -275,9 +278,9 @@ node scripts/build_site.mjs
 
 腳本會用 `credit`／`creators`／`events` 在每個作品頁產生 JSON-LD：一個 `CreativeWork`（作品，你的身分用 `Role` 寫在 creator 或 contributor），加上每個活動一筆 `Event`／`ExhibitionEvent`／`EducationEvent`（日期、場地、主辦，`workFeatured` 指回作品）。這些只給搜尋引擎和 AI 讀，畫面上不會出現。
 
-**⚠️ 這些資料一律以作品頁原文或使用者確認過的為準，不可推測**（2026-11-11 的 16 件作品資料是逐筆跟使用者確認過的）。不知道的欄位就不要寫，少一項資訊不會出錯，寫錯才會。沒有對外公開的呈現（例如 co3《自動販賣機》是階段性呈現）不建立活動資料，在 `note` 註明，之後有正式演出再補。腳本會檢查 `type`、日期格式、`name`／`location` 是否齊全。
+**⚠️ 這些資料一律以作品頁原文或使用者確認過的為準，不可推測**（2026-11-11 的 16 件作品資料是逐筆跟使用者確認過的）。不知道的欄位就不要寫，少一項資訊不會出錯，寫錯才會。沒有對外公開的呈現（例如 co3《自動販賣機》2026/03/27 比賽場）不建立活動資料，在 `note` 註明；之後的正式演出可以另做一頁（例如 co4 金獎首演）。腳本會檢查 `type`、日期格式、`name`／`location` 是否齊全。
 
-上線後可以用 Google「複合式搜尋結果測試」（https://search.google.com/test/rich-results）貼作品頁網址檢查。腳本已自動在每筆活動帶入 `description`、`image`、`eventStatus` 與單日活動的 `endDate`。`performer`（表演者＝吳承儒）**只在真的上台演出／主講時才加**：只有 `Event`（展覽、工作坊不加）；**Case 分類（c1／c2／c3）是接案、技術工作，一律不加**（使用者特別強調）；其他例外在 `credit` 寫 `"performer": false`（目前 co1 技術統籌）。新增作品時要依實際角色判斷，不可把協力、技術工作寫成表演者或主創。Search Console 活動報表若提示選填欄位 `offers`（售票價格）或 `organizer.url`（主辦官網）未填屬正常現象，作品集並非售票頁，**切勿自行編造票價或外部連結**。
+上線後可以用 Google「複合式搜尋結果測試」（https://search.google.com/test/rich-results）貼作品頁網址檢查。腳本已自動在每筆活動帶入 `description`、`image`、`eventStatus` 與單日活動的 `endDate`。`performer`（表演者＝吳承儒）**只在真的上台演出／主講時才加**：只有 `Event`（展覽、工作坊不加）；**Case 分類（c1／c2／c3）是接案、技術工作，一律不加**（使用者特別強調）；其他例外在 `credit` 寫 `"performer": false`（目前 co1 技術統籌、co4 手機互動設計）。新增作品時要依實際角色判斷，不可把協力、技術工作寫成表演者或主創。Search Console 活動報表若提示選填欄位 `offers`（售票價格）或 `organizer.url`（主辦官網）未填屬正常現象，作品集並非售票頁，**切勿自行編造票價或外部連結**。
 
 ### `data/site.json`
 
@@ -653,6 +656,12 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
+### 2026-11-29（《自動販賣機》首演新頁）
+
+1. **新增 co4 樓頂《自動販賣機》首演**：第四屆桃園科技表演藝術獎金獎作品，2026/11/21–22 中原文創園區 14 倉 4 場（場次、地址、主辦、演出長度 70 分鐘取自 Accupass 活動頁）。吳承儒擔任手機互動設計（Collaboration，`performer: false`）。照片分三段：11/20 貴賓場（桃園市政府藝文設施管理中心提供，平面攝影楊詠裕）、11/19 彩排場（YCK @kyingci）、11/6–7 C-LAB 試演場（MOU @rou_324），共 19 張＋Banner，刻意多選手機互動的畫面。介紹文字由演出後的感謝文改寫成第三人稱作品介紹（使用者同意）。
+2. **co3 標成比賽場**：副標改「2026/03/27 · 比賽場」，兩頁互相連結。
+3. **`build_site.mjs` 新增選填欄位**：`badge`（卡片上的短標籤，co4「金獎」、co3「比賽場」）、`award`（JSON-LD 得獎紀錄）。
+4. 原始照片資料夾 `source/loading*` 加進 `.gitignore`。
 ### 2026-11-29（照片格線改 class、標題層級整理）
 
 1. **照片格線**：16 個作品頁 83 處 inline `display:grid` 中的 80 處改成 `.gallery` 系列 class（見「圖片格線」章節），剩 3 處特殊欄數維持 inline。
