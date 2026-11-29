@@ -2,7 +2,7 @@
 
 > **給下一位 AI Agent 的讀我文件**  
 > 本文件完整記錄專案架構、規範與開發狀態，閱讀後可直接接手繼續開發。  
-> 最後更新：2026-11-10
+> 最後更新：2026-11-29
 
 ---
 
@@ -646,9 +646,9 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 🔍 本機截圖驗證
 
-在 `git_Web` 資料夾（PB.github.io 的上一層）執行 `python -m http.server 8765`，網址用 `http://127.0.0.1:8765/PB.github.io/`，路徑會跟正式站一致。
+在 `git_Web` 資料夾（PB.github.io 的上一層）執行 `python -m http.server 8799 --bind 127.0.0.1`，網址用 `http://127.0.0.1:8799/PB.github.io/`，路徑會跟正式站一致。用完記得關掉。
 
-用 headless Edge 的 `--screenshot` 參數截作品集或講義時常常沒有產生檔案（頁面有持續播放的動畫、Edge 會立刻返回並在背景寫檔，殘留程序還會卡住下一次）。比較穩定的做法是用 `--remote-debugging-port` 啟動 headless Edge，再透過 DevTools Protocol（`Page.captureScreenshot`）截圖，Node 24 內建 `WebSocket` 不用裝套件。作品頁可以直接用 `#project/{id}` 網址打開。
+用 headless Edge 的 `--screenshot` 參數截作品集或講義時常常沒有產生檔案（頁面有持續播放的動畫、Edge 會立刻返回並在背景寫檔，殘留程序還會卡住下一次）。比較穩定的做法是用 `--remote-debugging-port` 啟動 headless Edge，再透過 DevTools Protocol（`Page.captureScreenshot`）截圖，Node 24 內建 `WebSocket` 不用裝套件。作品頁直接打開 `projects/{id}/`。截圖範圍超過一個畫面時，`clip` 要用整頁座標（加上 `scrollY`），測試前停用快取（`Network.setCacheDisabled`）。
 
 ---
 
