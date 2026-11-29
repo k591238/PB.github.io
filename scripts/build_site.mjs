@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,6 +27,14 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const site = JSON.parse(read('data/site.json'));
 const projects = JSON.parse(read('data/projects.json'));
 const BASE = site.baseUrl;
+
+// CSS／JS 網址加版本號（檔案內容的 hash）：檔案有改，網址就跟著變，瀏覽器不會拿快取的舊檔
+const ASSETS = ['assets/css/style.css', 'assets/js/main.js', 'assets/js/particle.js'];
+const VER = Object.fromEntries(ASSETS.map(a =>
+  [a, createHash('md5').update(fs.readFileSync(path.join(ROOT, a))).digest('hex').slice(0, 8)]));
+const asset = a => `${a}?v=${VER[a]}`;
+const versioned = html => html.replace(
+  /"(assets\/(?:css\/style\.css|js\/main\.js|js\/particle\.js))(?:\?v=[0-9a-f]+)?"/g, (m, a) => `"${asset(a)}"`);
 
 // 列表顯示順序：先個人創作（展覽 → 表演 → 講座），再工作職位（協作 → Case）；
 // 同類別依年份新到舊，同類別同年份照 projects.json 裡的先後。新作品放在陣列任何位置都會自動排好。
@@ -196,7 +205,7 @@ ${JSON.stringify(ld, null, 2).replace(/</g, '\\u003c').split('\n').map(l => '  '
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
   ${fontsLink}
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="${asset('assets/css/style.css')}" />
 </head>
 
 <body class="page-project" data-project-id="${p.id}">
@@ -217,7 +226,7 @@ ${content}
     </svg>
   </button>
 
-  <script src="assets/js/main.js"></script>
+  <script src="${asset('assets/js/main.js')}"></script>
 </body>
 
 </html>
@@ -257,7 +266,7 @@ for (const p of sortedProjects) {
   const src = index0.replace(/\r\n/g, '\n');
   const [a, b] = between(src, START, '<!-- BUILD:works-grid:end -->');
   const indent = src.slice(src.lastIndexOf('\n', a) + 1, a);
-  writeIfChanged('index.html', src.slice(0, a + START.length) + '\n' + cards + indent + src.slice(b));
+  writeIfChanged('index.html', versioned(src.slice(0, a + START.length) + '\n' + cards + indent + src.slice(b)));
 }
 
 // ── 3. sitemap.xml ───────────────────────────────────

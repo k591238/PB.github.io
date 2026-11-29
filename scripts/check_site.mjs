@@ -53,6 +53,18 @@ for (const file of pages) {
   }
 }
 
+// 2.5 CSS／JS 版本號要跟檔案內容一致（改了 style.css 卻沒重跑 build_site.mjs 會抓到）
+{
+  const { createHash } = await import('node:crypto');
+  for (const file of pages) {
+    const html = fs.readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/"(assets\/(?:css|js)\/[\w.-]+)\?v=([0-9a-f]+)"/g)) {
+      const now = createHash('md5').update(fs.readFileSync(path.join(ROOT, m[1]))).digest('hex').slice(0, 8);
+      if (m[2] !== now) { err(`${rel(file)}：${m[1]} 的版本號過期（跑 node scripts/build_site.mjs）`); break; }
+    }
+  }
+}
+
 // 3. 作品資料 ↔ 產生出來的頁面
 const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const ids = new Set(projects.map(p => p.id));

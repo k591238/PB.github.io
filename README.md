@@ -237,6 +237,7 @@ node scripts/build_site.mjs
 | 作品頁（每件作品一個） | `projects/{id}/index.html`（整個檔案；資料表裡刪掉的作品，對應的頁面也會刪掉） |
 | 作品列表卡片（`.work`，依類別加 `<!-- exhibition -->` 註解） | `index.html` 的 `<!-- BUILD:works-grid:start -->` … `end` 之間 |
 | `sitemap.xml` | 整個檔案（首頁、講義、作品頁、CV PDF） |
+| CSS／JS 版本號 | 首頁和作品頁的 `style.css`、`main.js`、`particle.js` 網址後面的 `?v=xxxxxxxx`（檔案內容的 hash）。**改了 CSS／JS 一定要重跑腳本**，網址變了瀏覽器才會抓新檔；忘了跑，`check_site.mjs` 會報錯 |
 
 卡片是腳本寫成**靜態 HTML**，不是瀏覽器端用 JS 產生：AI 爬蟲多半不執行 JS，這樣它們才看得到作品清單。
 
@@ -248,7 +249,7 @@ node scripts/build_site.mjs
 node scripts/check_site.mjs
 ```
 
-- **✗ 錯誤（一定要修）**：站內連結或圖片找不到、作品頁缺 description／canonical／og:image、og.jpg 不存在、sitemap 網址沒有檔案、作品還沒產生頁面；`.toe`、`handouts/av-perform/notes.md`、`photos/`、`source/` 出現在要上傳的檔案裡
+- **✗ 錯誤（一定要修）**：站內連結或圖片找不到、CSS／JS 版本號過期、作品頁缺 description／canonical／og:image、og.jpg 不存在、sitemap 網址沒有檔案、作品還沒產生頁面；`.toe`、`handouts/av-perform/notes.md`、`photos/`、`source/` 出現在要上傳的檔案裡
 - **△ 提醒**：圖片沒有 alt、影片超過 5MB、作品圖還是 JPG／PNG、`content/projects/` 有資料表裡沒有的檔案
 - 有錯誤時結束碼是 1
 
@@ -691,10 +692,11 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 
 ## 📅 開發歷程紀錄
 
-### 2026-11-29（作品頁 inline style 整理成 class）
+### 2026-11-29（作品頁 inline style 整理成 class、CSS／JS 版本號）
 
 1. 17 個作品頁的 inline style 從 605 個減到 284 個：字級、顏色、裁切比例收成 class（見「作品頁文字與圖片 class」），各頁不同的間距留在 inline（做成 `mt-80` 這類工具 class 反而難維護）。`.gallery` 裡圖片的 `width: 100%`、`.credits-section` 裡 `<p>` 的 `margin-bottom: 15px` 本來就跟 CSS 重複，直接刪掉。
 2. 驗證：轉換只在宣告完全相符時才換（剩下的宣告原樣留在 inline），新 class 加 `#project-detail-content` 讓優先順序等同 inline。17 頁 × 1280／390 寬量位置、尺寸、字型、顏色：第一輪有 5 頁差異，重量後確認是影片還沒載入／淡入動畫的量測雜訊，改前改後各重量一次 0 差異。
+3. **CSS／JS 版本號**：GitHub Pages 讓瀏覽器快取 10 分鐘，以前改了 CSS 和 HTML 後，快取舊 CSS 的訪客會看到新 HTML 配舊 CSS（例如 crop class 沒作用）。`build_site.mjs` 改成在首頁和作品頁的 CSS／JS 網址加 `?v=` 內容 hash，`check_site.mjs` 會檢查版本號有沒有過期。
 
 ### 2026-11-29（作品列表依類別排序、全站檢查腳本）
 
