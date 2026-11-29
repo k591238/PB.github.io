@@ -653,7 +653,6 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 |------|------|
 | git 歷史殘留大檔 | 換掉的舊影片仍在歷史裡，約 160 MB（p2 舊 `ig02.mp4` 52 MB、c1 舊檔約 77 MB、e3 舊檔約 27 MB）。只影響 repo 大小與 clone 時間，**不影響訪客**（網站只提供最新版檔案）。**⛔ 這一項只是紀錄，AI Agent 不可自行執行**（見「禁止輕易更動的項目」）。使用者決定：維持現狀；遇到大改版（如買網域）或 repo 接近 1 GB 時，**只提醒使用者有這件事**，由使用者決定要不要處理 |
 | 網址／網域（跟大改版一起決定） | Google 搜尋結果的網站名稱顯示成「GitHub Pages documentation」、網站圖示是預設的地球：Google 只支援網域層級的網站名稱和網站圖示（favicon），子資料夾（`/PB.github.io/`）無法自訂，網站內容怎麼改都修不了。解法二選一：①買自訂網域（最佳，使用者想等網站完整後再買）②repo 改名為 `k591238.github.io` 變成 user site（免費，也順便解決 robots.txt 問題）。兩者都要處理舊網址轉址、CV PDF 與講義 QR code 重新產生。**2026-11-11 決定：預計 2027 上半年買自訂網域時一併處理**，不先做 ② 或「在 `k591238.github.io` 放臨時入口頁」的過渡方案。買網域時要做：GitHub Pages 設定自訂網域、改 `data/site.json` 的 `baseUrl` 後重跑 `build_site.mjs`、改 `index.html` `<head>` 的 canonical／og／JSON-LD 網址、重新產生 CV PDF 與講義 QR code、Search Console 新增網域資源並提交 sitemap |
-| source 原始素材備份到硬碟後清除 | `source/` 約 517MB（18 個資料夾），都已轉成網頁，但只存在這台電腦、不在 git 裡。**資料夾裡的 `.md` 筆記是活動資料（日期、場地、IG 連結）的唯一來源，要跟照片一起備份。** 使用者備份到硬碟後才清除，清除前在 README 記下「資料夾 → 作品 id → 用了哪些原始檔 → 攝影者」對照（不照抄筆記內容，可能有聯絡方式或報價）。對照：101商演→c1、2023FVL→p3、2025_BLND→c2、2025_白晝之夜→e3、2026_Linz→p5、2026_PXP→ev1、2026新竹聲音藝術節→p6、2026桃科_自動販賣機→co3、2026毛次空間→e2、PB_DOME→p2、vividoDAC→co2、歌劇院→p4、水管→e1、翼手龍摩天劇院→co1、loading1106_07／1119／1120→co4、bio→個人照。（2026-11-29 列入） |
 
 ### 中 / 低優先
 
@@ -693,6 +692,33 @@ ffmpeg -i 原檔.mp4 -ss 開始秒數 -t 18 -an -r 30 -vf "scale=-2:540" \
 ---
 
 ## 📅 開發歷程紀錄
+
+### 2026-11-30（清除 source/ 原始素材）
+
+1. 使用者確認原檔另有完整資料夾（`source/` 裡都是複製過來的備份），清除本機 `source/`（117 個檔案、約 517MB，本來就不在 git 裡）。之後新作品照樣把照片放 `source/{專案名}/` 再轉檔。
+2. `.gitignore` 原本把 `source/` 底下的檔案一個一個列出（393 行），新資料夾容易漏掉；改成一行 `source/`。
+3. 清除前的對照紀錄（原始資料夾名 → 作品 → 轉檔腳本 → 作品頁上的攝影 credit）。轉檔腳本在本機 `scripts/`、不在 git 裡，腳本裡有用了哪些原始檔的檔名。活動資料筆記（`.md`）不抄進來，原檔資料夾裡有。
+
+| 原始資料夾 | 作品 | 轉檔腳本 | 作品頁攝影 credit |
+|---|---|---|---|
+| 101商演_20260610 | c1 | convert_c1.py | — |
+| 2023FVL | p3 | convert_p3.py | — |
+| 2025_BLND | c2 | convert_c2.py、crop_c2_*.py | — |
+| 2025_白晝之夜 | e3 | convert_e3.py | — |
+| 2026_Linz | p5 | convert_p5.py | @sabiswabis |
+| 2026_PXP | ev1 | convert_ev1.py | 吳璨 @wutsan1998、龍地洞 @dragoncavegang |
+| 2026新竹聲音藝術節 | p6 | convert_project.py | 新竹縣政府文化局 |
+| 2026桃科_自動販賣機 | co3 | convert_co3.py | 陳又維 |
+| 2026毛次空間 | e2 | convert_e2.py | 陳昱伶 Mia Chen |
+| PB_DOME | p2 | — | — |
+| vividoDAC | co2 | convert_co2.py | — |
+| 歌劇院 | p4 | convert_p4.py | @wutsan1998 |
+| 水管 | e1 | — | — |
+| 翼手龍摩天劇院 | co1 | convert_co1.py | 小川先生 @ogawalyu |
+| loading1106_07／1119／1120 | co4 | convert_project.py | 桃園市政府藝文設施管理中心（楊詠裕）、YCK @kyingci、MOU @rou_324 |
+| bio | 個人照（About） | — | — |
+| music.md | Music 區曲目 | resolve_music_links.py | — |
+| wei_reference.html | 設計參考（別人的網站），沒用在網站上 | — | — |
 
 ### 2026-11-29（SoundCloud 延後載入）
 
